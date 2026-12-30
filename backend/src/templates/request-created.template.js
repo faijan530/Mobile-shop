@@ -1,6 +1,3 @@
-/**
- * Service Request Created Email Template
- */
 const getRequestCreatedTemplate = ({ userName, requestSubject, itemName, quantity, price }) => {
   const subject = `Mobile-Adda — Service Request Created (${itemName || requestSubject || 'Request'})`;
   const html = `

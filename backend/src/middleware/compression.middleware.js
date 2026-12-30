@@ -1,10 +1,5 @@
 const zlib = require('zlib');
 
-/**
- * Lightweight, zero-dependency Express response compression middleware.
- * Compresses JSON/Text HTTP responses using native Node.js zlib.
- * Threshold: 1024 bytes (1 KB).
- */
 const compressionMiddleware = (req, res, next) => {
   const acceptEncoding = req.headers['accept-encoding'] || '';
 
@@ -19,7 +14,6 @@ const compressionMiddleware = (req, res, next) => {
       return originalSend.call(this, body);
     }
 
-    // Skip compression for small payloads or non-compressible types
     const contentType = res.getHeader('Content-Type') || '';
     const isCompressible =
       typeof body === 'string' ||
@@ -56,7 +50,6 @@ const compressionMiddleware = (req, res, next) => {
         return res.end(compressed);
       }
     } catch (err) {
-      // Fallback silently if compression fails
       return originalSend.call(this, body);
     }
 

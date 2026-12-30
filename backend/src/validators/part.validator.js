@@ -1,6 +1,5 @@
 const { z } = require('zod');
 
-// Category Schemas
 const createPartCategorySchema = z.object({
   name: z.string({ required_error: 'Category name is required' }).min(1, 'Category name cannot be empty').trim(),
   description: z.string().optional(),
@@ -17,7 +16,6 @@ const updatePartCategoryStatusSchema = z.object({
   }),
 });
 
-// Part Schemas
 const createPartSchema = z.object({
   categoryId: z.string({ required_error: 'Category ID is required' }).uuid('Invalid Category ID format'),
   name: z.string({ required_error: 'Part name is required' }).min(1, 'Part name cannot be empty').trim(),
@@ -44,7 +42,6 @@ const updatePartStatusSchema = z.object({
   }),
 });
 
-// Stock Operations Schemas
 const stockInSchema = z.object({
   quantity: z.number({ required_error: 'Stock-in quantity is required' }).int('Quantity must be an integer').gt(0, 'Stock-in quantity must be greater than 0'),
 });

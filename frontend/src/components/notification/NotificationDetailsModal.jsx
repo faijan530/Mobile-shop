@@ -14,7 +14,6 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
 
   const isRead = Boolean(notification.readAt || notification.status === 'READ');
 
-  // Format timestamp nicely
   const formatDate = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -28,7 +27,6 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
     });
   };
 
-  // Determine Notification Type Badge Style
   const getTypeBadge = (type) => {
     switch (type) {
       case 'LOW_STOCK':
@@ -58,7 +56,6 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
   const badgeStyle = getTypeBadge(notification.type);
   const BadgeIcon = badgeStyle.icon;
 
-  // Determine Deep Link Resource Path
   const getResourceAction = () => {
     const { type, referenceType, referenceId } = notification;
 
@@ -106,7 +103,7 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Notification Details">
       <div className="space-y-4">
-        {/* Header Badges & Read Status */}
+
         <div className="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-slate-100">
           <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${badgeStyle.bg}`}>
             <BadgeIcon className="w-3.5 h-3.5" />
@@ -119,19 +116,16 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
           </div>
         </div>
 
-        {/* Title */}
         <div>
           <h3 className="text-base font-extrabold text-slate-900 leading-snug">
             {notification.title}
           </h3>
         </div>
 
-        {/* Message Body */}
         <div className="p-4 bg-slate-50/80 border border-slate-200/80 rounded-2xl text-xs sm:text-sm text-slate-700 leading-relaxed font-normal whitespace-pre-line">
           {notification.message}
         </div>
 
-        {/* Read / Unread Status Footer Indicator */}
         <div className="flex items-center justify-between pt-1 text-xs text-slate-500 font-medium">
           <span className="flex items-center gap-1.5">
             <span className={`w-2.5 h-2.5 rounded-full ${isRead ? 'bg-slate-300' : 'bg-blue-600 ring-4 ring-blue-100'}`} />
@@ -139,7 +133,6 @@ const NotificationDetailsModal = ({ isOpen, onClose, notification }) => {
           </span>
         </div>
 
-        {/* Action Controls */}
         <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
           <Button variant="outline" size="sm" onClick={onClose} className="rounded-xl">
             Close

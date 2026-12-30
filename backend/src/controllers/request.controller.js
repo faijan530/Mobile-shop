@@ -8,10 +8,6 @@ const {
 const { sendSuccess, sendPaginated } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 
-/**
- * Customer creates a new service request.
- * customerId comes strictly from req.user.userId.
- */
 const createRequest = async (req, res, next) => {
   try {
     const validatedData = createRequestSchema.parse(req.body);
@@ -24,9 +20,6 @@ const createRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Customer retrieves their own service request history.
- */
 const getMyRequests = async (req, res, next) => {
   try {
     const customerId = req.user.userId;
@@ -39,9 +32,6 @@ const getMyRequests = async (req, res, next) => {
   }
 };
 
-/**
- * Customer or Super Admin retrieves single request details.
- */
 const getRequestById = async (req, res, next) => {
   try {
     const request = await requestService.getRequestById(req.params.id, req.user);
@@ -51,9 +41,6 @@ const getRequestById = async (req, res, next) => {
   }
 };
 
-/**
- * Customer cancels their own service request (direct for PENDING/CONFIRMED, request for PROCESSING).
- */
 const cancelCustomerRequest = async (req, res, next) => {
   try {
     const customerId = req.user.userId;
@@ -68,9 +55,6 @@ const cancelCustomerRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin lists all service requests with search, filters & pagination.
- */
 const getAdminRequests = async (req, res, next) => {
   try {
     const validatedQuery = requestQuerySchema.parse(req.query);
@@ -81,9 +65,6 @@ const getAdminRequests = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin confirms a PENDING request.
- */
 const confirmRequest = async (req, res, next) => {
   try {
     const request = await requestService.confirmRequest(req.params.id);
@@ -93,9 +74,6 @@ const confirmRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin processes a CONFIRMED request.
- */
 const processRequest = async (req, res, next) => {
   try {
     const request = await requestService.processRequest(req.params.id);
@@ -105,9 +83,6 @@ const processRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin completes a PROCESSING request.
- */
 const completeRequest = async (req, res, next) => {
   try {
     const adminId = req.user.userId;
@@ -118,9 +93,6 @@ const completeRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin cancels an eligible request.
- */
 const adminCancelRequest = async (req, res, next) => {
   try {
     const { reason } = adminCancelSchema.parse(req.body || {});
@@ -131,9 +103,6 @@ const adminCancelRequest = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin updates request status via generic status endpoint.
- */
 const updateRequestStatus = async (req, res, next) => {
   try {
     const { status } = updateRequestStatusSchema.parse(req.body);
@@ -147,9 +116,6 @@ const updateRequestStatus = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin rejects a customer's cancellation request for a PROCESSING item.
- */
 const rejectCancellationRequest = async (req, res, next) => {
   try {
     const adminNotes = req.body?.adminNotes || req.body?.reason || null;

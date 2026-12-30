@@ -33,7 +33,7 @@ const Pagination = ({
 
   return (
     <div className={`flex flex-col sm:flex-row items-center justify-between gap-4 py-4 border-t border-slate-200 ${className}`}>
-      {/* Range Counter */}
+
       {totalResults > 0 ? (
         <p className="text-xs text-slate-600 font-medium">
           Showing <span className="font-semibold text-slate-900">{startRecord}</span> to{' '}
@@ -47,7 +47,6 @@ const Pagination = ({
         </p>
       )}
 
-      {/* Page Navigation Buttons */}
       <div className="flex items-center gap-1.5">
         <button
           onClick={() => onPageChange(currentPage - 1)}

@@ -1,7 +1,7 @@
 {
   "name": "mobile-adda-backend",
   "version": "1.0.0",
-  "description": "Mobile-Adda Web Application Backend API - Module 1 Foundation",
+  "description": "Backend API for Mobile-Adda shop management and customer portal",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
@@ -20,7 +20,7 @@
     "zod",
     "jwt"
   ],
-  "author": "Mobile-Adda Team",
+  "author": "Faiza",
   "license": "ISC",
   "dependencies": {
     "@prisma/client": "^5.10.2",

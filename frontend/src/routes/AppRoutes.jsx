@@ -15,13 +15,11 @@ const CustomerMobileCatalog = lazy(() => import('../pages/public/CustomerMobileC
 const CustomerMobileDetails = lazy(() => import('../pages/public/CustomerMobileDetails'));
 const CustomerPartsCatalog = lazy(() => import('../pages/public/CustomerPartsCatalog'));
 const CustomerPartDetails = lazy(() => import('../pages/public/CustomerPartDetails'));
-const AuthPlaceholder = lazy(() => import('../pages/public/AuthPlaceholder'));
+const AuthPage = lazy(() => import('../pages/public/AuthPage'));
 const ForgotPassword = lazy(() => import('../pages/public/ForgotPassword'));
 const ResetPassword = lazy(() => import('../pages/public/ResetPassword'));
 
-// Lazy Loaded Customer Panel Pages
 const CustomerDashboard = lazy(() => import('../pages/customer/CustomerDashboard'));
-const CustomerPlaceholder = lazy(() => import('../pages/customer/CustomerPlaceholder'));
 const Profile = lazy(() => import('../pages/customer/Profile'));
 const ChangePassword = lazy(() => import('../pages/customer/ChangePassword'));
 const CustomerMyEnquiries = lazy(() => import('../pages/customer/CustomerMyEnquiries'));
@@ -43,7 +41,6 @@ const AdminSettings = lazy(() => import('../pages/admin/AdminSettings'));
 const AdminCustomerList = lazy(() => import('../pages/admin/AdminCustomerList'));
 const AdminNotifications = lazy(() => import('../pages/admin/AdminNotifications'));
 const AdminAuditLogs = lazy(() => import('../pages/admin/AdminAuditLogs'));
-const AdminPlaceholder = lazy(() => import('../pages/admin/AdminPlaceholder'));
 
 // Error Pages
 const NotFound = lazy(() => import('../pages/error/NotFound'));
@@ -69,8 +66,8 @@ const AppRoutes = () => {
         <Route path="/parts" element={<CustomerPartsCatalog />} />
         <Route path="/parts/:id" element={<CustomerPartDetails />} />
         <Route path="/services" element={<ServicesPage />} />
-        <Route path="/login" element={<AuthPlaceholder />} />
-        <Route path="/register" element={<AuthPlaceholder />} />
+        <Route path="/login" element={<AuthPage />} />
+        <Route path="/register" element={<AuthPage />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/terms" element={<TermsAndConditions />} />
@@ -143,16 +140,6 @@ const AppRoutes = () => {
             <ProtectedRoute>
               <RoleRoute allowedRoles={[ROLES.CUSTOMER, ROLES.SUPER_ADMIN]}>
                 <ChangePassword />
-              </RoleRoute>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/customer/:section"
-          element={
-            <ProtectedRoute>
-              <RoleRoute allowedRoles={[ROLES.CUSTOMER, ROLES.SUPER_ADMIN]}>
-                <CustomerPlaceholder />
               </RoleRoute>
             </ProtectedRoute>
           }
@@ -325,16 +312,6 @@ const AppRoutes = () => {
             <ProtectedRoute>
               <RoleRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
                 <AdminAuditLogs />
-              </RoleRoute>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/:section"
-          element={
-            <ProtectedRoute>
-              <RoleRoute allowedRoles={[ROLES.SUPER_ADMIN]}>
-                <AdminPlaceholder />
               </RoleRoute>
             </ProtectedRoute>
           }

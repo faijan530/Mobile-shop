@@ -19,7 +19,6 @@ const CustomerMobileCatalog = () => {
   const { socket } = useSocket();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // State derived from URL query params
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const debouncedSearchTerm = useDebounce(searchTerm, 350);
 
@@ -34,7 +33,6 @@ const CustomerMobileCatalog = () => {
 
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Sync state with URL params change
   useEffect(() => {
     setSearchTerm(searchParams.get('search') || '');
     setSelectedBrandId(searchParams.get('brandId') || '');
@@ -47,7 +45,6 @@ const CustomerMobileCatalog = () => {
     setCurrentPage(parseInt(searchParams.get('page') || '1', 10));
   }, [searchParams]);
 
-  // Realtime Socket listener for mobile catalog synchronization
   useEffect(() => {
     if (!socket) return;
 
@@ -67,7 +64,6 @@ const CustomerMobileCatalog = () => {
     };
   }, [socket, queryClient]);
 
-  // React Query: Fetch metadata & brands (Long-lived cache)
   const { data: brandRes } = useQuery({
     queryKey: ['brands', { limit: 100 }],
     queryFn: ({ signal }) => catalogService.getBrands({ limit: 100 }, { signal }),
@@ -82,7 +78,6 @@ const CustomerMobileCatalog = () => {
   });
   const filterMetadata = filterRes?.data?.success ? filterRes.data.data?.mobiles : null;
 
-  // React Query: Fetch Mobiles (Medium cache + AbortSignal cancellation)
   const mobileQueryParams = {
     page: currentPage,
     limit: 12,
@@ -162,7 +157,6 @@ const CustomerMobileCatalog = () => {
     setSearchParams(updated);
   };
 
-  // Construct active filter chips
   const activeChips = [];
   if (searchTerm) activeChips.push({ key: 'search', label: 'Search', value: searchTerm });
   if (selectedBrandId) {
@@ -179,7 +173,7 @@ const CustomerMobileCatalog = () => {
   return (
     <CustomerLayout>
       <div className="space-y-6">
-        {/* iOS Catalog Header Banner */}
+
         <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden">
           <div className="max-w-2xl relative z-10 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 border border-blue-400/30 rounded-full text-blue-300 text-xs font-semibold">
@@ -193,7 +187,6 @@ const CustomerMobileCatalog = () => {
           </div>
         </div>
 
-        {/* Top Control Bar (Search, Mobile Filter Drawer Toggle, Sort) */}
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
@@ -214,7 +207,6 @@ const CustomerMobileCatalog = () => {
             </button>
           </form>
 
-          {/* Action Row: Mobile Drawer Button + Sort Dropdown */}
           <div className="flex items-center justify-between pt-2.5 border-t border-slate-100">
             <button
               onClick={() => setIsMobileFilterOpen(true)}
@@ -233,13 +225,11 @@ const CustomerMobileCatalog = () => {
             </div>
           </div>
 
-          {/* Filter Chips Bar */}
           <FilterChips chips={activeChips} onRemoveChip={handleRemoveChip} onClearAll={handleClearAllFilters} />
         </div>
 
-        {/* Main Content Layout: Desktop Sidebar + Results Grid */}
         <div className="flex gap-6 items-start">
-          {/* Desktop Persistent Sidebar */}
+
           <aside className="hidden lg:block w-64 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-5 shrink-0 sticky top-20">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
@@ -252,7 +242,6 @@ const CustomerMobileCatalog = () => {
               )}
             </div>
 
-            {/* Brand Filter */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-700">Brand</label>
               <select
@@ -269,7 +258,6 @@ const CustomerMobileCatalog = () => {
               </select>
             </div>
 
-            {/* Price Range Filter */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-700">Price Range (₹)</label>
               <div className="flex items-center gap-2">
@@ -293,7 +281,6 @@ const CustomerMobileCatalog = () => {
               </div>
             </div>
 
-            {/* RAM Filter */}
             {filterMetadata?.rams?.length > 0 && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-700">RAM</label>
@@ -312,7 +299,6 @@ const CustomerMobileCatalog = () => {
               </div>
             )}
 
-            {/* Storage Filter */}
             {filterMetadata?.storages?.length > 0 && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-700">Storage</label>
@@ -331,7 +317,6 @@ const CustomerMobileCatalog = () => {
               </div>
             )}
 
-            {/* OS Filter */}
             {filterMetadata?.operatingSystems?.length > 0 && (
               <div className="space-y-2">
                 <label className="text-xs font-semibold text-slate-700">Operating System</label>
@@ -351,7 +336,6 @@ const CustomerMobileCatalog = () => {
             )}
           </aside>
 
-          {/* Results Area */}
           <main className="flex-1 min-w-0">
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -371,7 +355,6 @@ const CustomerMobileCatalog = () => {
                   ))}
                 </div>
 
-                {/* Pagination */}
                 <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
                   <Pagination
                     currentPage={currentPage}
@@ -387,7 +370,6 @@ const CustomerMobileCatalog = () => {
         </div>
       </div>
 
-      {/* Mobile/Tablet Filter Drawer */}
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex bg-slate-900/50 backdrop-blur-xs lg:hidden animate-fade-in">
           <div className="ml-auto w-80 max-w-full bg-white h-full shadow-2xl p-5 overflow-y-auto space-y-5">
@@ -400,7 +382,6 @@ const CustomerMobileCatalog = () => {
               </button>
             </div>
 
-            {/* Brand */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Brand</label>
               <select
@@ -420,7 +401,6 @@ const CustomerMobileCatalog = () => {
               </select>
             </div>
 
-            {/* Price Range */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Price Range (₹)</label>
               <div className="flex items-center gap-2">
@@ -442,7 +422,6 @@ const CustomerMobileCatalog = () => {
               </div>
             </div>
 
-            {/* Drawer Actions */}
             <div className="pt-4 border-t flex gap-2">
               <button
                 onClick={() => {

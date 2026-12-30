@@ -1,6 +1,3 @@
-/**
- * Account Created Email Template
- */
 const getAccountCreatedTemplate = ({ userName }) => {
   const subject = 'Welcome to Mobile-Adda!';
   const html = `

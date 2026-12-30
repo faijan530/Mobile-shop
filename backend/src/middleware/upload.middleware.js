@@ -2,12 +2,9 @@ const multer = require('multer');
 const { HTTP_STATUS, ERROR_CODES } = require('../utils/constants');
 const { sendError } = require('../utils/response');
 
-/**
- * File upload validation helper for image uploads
- */
 const validateImageUpload = (file) => {
   const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-  const maxSizeBytes = 5 * 1024 * 1024; // 5MB limit
+  const maxSizeBytes = 5 * 1024 * 1024;
 
   if (!file) {
     return { isValid: false, message: 'No file uploaded' };
@@ -40,9 +37,6 @@ const upload = multer({
   },
 });
 
-/**
- * Middleware wrapper for optional single file field 'image'
- */
 const singleImageUpload = (req, res, next) => {
   upload.single('image')(req, res, (err) => {
     if (err) {
@@ -65,9 +59,6 @@ const singleImageUpload = (req, res, next) => {
   });
 };
 
-/**
- * Legacy upload middleware for existing usage
- */
 const uploadMiddleware = (req, res, next) => {
   if (req.file) {
     const validation = validateImageUpload(req.file);

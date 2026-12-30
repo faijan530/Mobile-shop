@@ -21,15 +21,13 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-  const [activeTab, setActiveTab] = useState('upload'); // 'upload' | 'url'
+  const [activeTab, setActiveTab] = useState('upload');
 
-  // URL Mode State
   const [imageUrl, setImageUrl] = useState('');
   const [sortOrder, setSortOrder] = useState('0');
   const [isPrimary, setIsPrimary] = useState(false);
   const [isSubmittingUrl, setIsSubmittingUrl] = useState(false);
 
-  // Local File Upload Mode State
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [isUploading, setIsUploading] = useState(false);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -55,7 +53,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
       resetAllForms();
     }
     return () => {
-      // Cleanup Object URLs on unmount
       selectedFiles.forEach((fileItem) => {
         if (fileItem.previewUrl) {
           URL.revokeObjectURL(fileItem.previewUrl);
@@ -71,7 +68,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
     setError('');
     setSuccessMessage('');
 
-    // Cleanup existing object URLs
     selectedFiles.forEach((fileItem) => {
       if (fileItem.previewUrl) {
         URL.revokeObjectURL(fileItem.previewUrl);
@@ -80,12 +76,11 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
     setSelectedFiles([]);
   };
 
-  // Process File Selection & Validation
   const processFiles = (files) => {
     setError('');
     setSuccessMessage('');
     const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-    const maxSizeBytes = 5 * 1024 * 1024; // 5MB
+    const maxSizeBytes = 5 * 1024 * 1024;
 
     const newFileItems = [];
     let validationError = '';
@@ -121,7 +116,7 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
   const handleFileSelect = (e) => {
     if (e.target.files && e.target.files.length > 0) {
       processFiles(e.target.files);
-      e.target.value = ''; // Reset input to allow selecting same file again
+      e.target.value = '';
     }
   };
 
@@ -156,7 +151,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
     });
   };
 
-  // Batch Upload Selected Local Files (Cloudinary Multipart Form Data)
   const handleUploadSelectedFiles = async () => {
     if (selectedFiles.length === 0) return;
     setIsUploading(true);
@@ -175,7 +169,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
         await catalogService.addMobileImage(mobile.id, formDataPayload);
       }
 
-      // Cleanup preview URLs
       selectedFiles.forEach((item) => {
         if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
       });
@@ -191,7 +184,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
     }
   };
 
-  // Add Image by URL Handler
   const handleAddImageUrl = async (e) => {
     e.preventDefault();
     if (!imageUrl.trim()) {
@@ -255,7 +247,7 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
       size="lg"
     >
       <div className="space-y-6">
-        {/* Feedback Banners */}
+
         {error && (
           <div className="p-3 text-xs bg-red-50 text-red-600 border border-red-200 rounded-xl flex items-center gap-2">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -270,7 +262,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
           </div>
         )}
 
-        {/* Tab Selection */}
         <div className="bg-slate-100 p-1 rounded-xl flex items-center gap-1 border border-slate-200 text-xs font-semibold">
           <button
             type="button"
@@ -307,7 +298,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
           </button>
         </div>
 
-        {/* Tab 1: Local Computer File Upload */}
         {activeTab === 'upload' && (
           <div className="space-y-4 bg-slate-50/80 p-4 rounded-2xl border border-slate-200">
             <input
@@ -319,7 +309,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
               className="hidden"
             />
 
-            {/* Drag and Drop Zone */}
             <div
               onDragOver={handleDragOver}
               onDragLeave={handleDragLeave}
@@ -347,7 +336,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
               </div>
             </div>
 
-            {/* Selected File Previews */}
             {selectedFiles.length > 0 && (
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between">
@@ -421,7 +409,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
           </div>
         )}
 
-        {/* Tab 2: Add Image by URL */}
         {activeTab === 'url' && (
           <form onSubmit={handleAddImageUrl} className="bg-slate-50/80 p-4 rounded-2xl border border-slate-200 space-y-4">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
@@ -475,7 +462,6 @@ const MobileImageManagerModal = ({ isOpen, onClose, mobile, onImagesUpdated, onU
           </form>
         )}
 
-        {/* Existing Attached Mobile Gallery */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Attached Images Gallery ({images.length})

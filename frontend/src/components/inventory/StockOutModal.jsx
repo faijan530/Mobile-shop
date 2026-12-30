@@ -51,7 +51,6 @@ const StockOutModal = ({ isOpen, onClose, part, onSuccess }) => {
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-medium">{error}</div>}
 
-        {/* Part Info Summary */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
           <div>
             <span className="text-[10px] font-mono uppercase text-slate-500 font-semibold tracking-wider">
@@ -65,7 +64,6 @@ const StockOutModal = ({ isOpen, onClose, part, onSuccess }) => {
           </div>
         </div>
 
-        {/* Quantity Input */}
         <div>
           <Input
             label="Stock-Out Quantity (Units)"
@@ -80,7 +78,6 @@ const StockOutModal = ({ isOpen, onClose, part, onSuccess }) => {
           />
         </div>
 
-        {/* Overdraft Alert */}
         {isOverdraft && (
           <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl flex items-center gap-2 text-xs text-rose-800">
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
@@ -88,7 +85,6 @@ const StockOutModal = ({ isOpen, onClose, part, onSuccess }) => {
           </div>
         )}
 
-        {/* Projected Remaining Stock */}
         {Number(quantity) > 0 && !isOverdraft && (
           <div className="p-3 bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-xs text-slate-800">
             <span className="font-medium flex items-center gap-1.5">
@@ -98,7 +94,6 @@ const StockOutModal = ({ isOpen, onClose, part, onSuccess }) => {
           </div>
         )}
 
-        {/* Actions */}
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
           <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={loading}>
             Cancel

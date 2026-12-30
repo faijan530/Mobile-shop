@@ -30,10 +30,8 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
   const [errorMessage, setErrorMessage] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
 
-  // Inline Category Creation Modal State
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
 
-  // Image Deletion Confirmation Modal State
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   const [deletingImage, setDeletingImage] = useState(false);
 
@@ -253,7 +251,7 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
 
   return (
     <>
-      {/* Inline Category Creator Modal */}
+
       <CategoryFormModal
         isOpen={isCategoryModalOpen}
         onClose={() => setIsCategoryModalOpen(false)}
@@ -274,7 +272,7 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Category Selection Field */}
+
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="block text-xs font-semibold text-slate-700">
@@ -334,7 +332,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               )}
             </div>
 
-            {/* Part Number */}
             <Input
               label="Part Number"
               name="partNumber"
@@ -345,7 +342,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               error={fieldErrors.partNumber}
             />
 
-            {/* Part Name */}
             <div className="md:col-span-2">
               <Input
                 label="Part Name"
@@ -358,7 +354,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               />
             </div>
 
-            {/* Price */}
             <Input
               label="Price (₹)"
               name="price"
@@ -372,7 +367,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               error={fieldErrors.price}
             />
 
-            {/* Minimum Stock Threshold */}
             <Input
               label="Minimum Stock Alert Level"
               name="minimumStock"
@@ -385,7 +379,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               error={fieldErrors.minimumStock}
             />
 
-            {/* Initial Quantity (Create Mode Only) */}
             <div className="md:col-span-2">
               {isEdit ? (
                 <div className="p-3 bg-amber-50/80 border border-amber-200/80 rounded-xl text-xs text-amber-800">
@@ -408,7 +401,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               )}
             </div>
 
-            {/* Image Management Section */}
             <div className="md:col-span-2 space-y-2 pt-2 border-t border-slate-100">
               <label className="block text-xs font-semibold text-slate-700">
                 Part Image
@@ -489,7 +481,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
               )}
             </div>
 
-            {/* Description */}
             <div className="md:col-span-2">
               <label className="block text-xs font-semibold text-slate-700 mb-1">Description / Notes</label>
               <textarea
@@ -503,7 +494,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
             </div>
           </div>
 
-          {/* Modal Actions */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
             <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={loading}>
               Cancel
@@ -515,7 +505,6 @@ const PartFormModal = ({ isOpen, onClose, part = null, onSuccess, onCategoryCrea
         </form>
       </Modal>
 
-      {/* Image Delete Confirmation Modal */}
       <Modal
         isOpen={isDeleteConfirmOpen}
         onClose={() => setIsDeleteConfirmOpen(false)}

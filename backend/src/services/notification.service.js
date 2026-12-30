@@ -5,9 +5,6 @@ const { HTTP_STATUS, ERROR_CODES } = require('../utils/constants');
 const socketService = require('./socket.service');
 const env = require('../config/env');
 
-/**
- * Helper: Find initial Super Admin user for System Notifications
- */
 const getSuperAdminUserId = async () => {
   const admin = await prisma.user.findFirst({
     where: { role: 'SUPER_ADMIN', isActive: true },
@@ -16,9 +13,6 @@ const getSuperAdminUserId = async () => {
   return admin;
 };
 
-/**
- * Core Failure-Isolated Notification Creation Service
- */
 const createNotification = async ({
   userId,
   type,
@@ -32,7 +26,6 @@ const createNotification = async ({
   try {
     if (!userId) return null;
 
-    // 1. Deduplication check: Prevent identical notification for same user, type, and referenceId within 60s
     if (referenceId && type) {
       const recentDup = await prisma.notification.findFirst({
         where: {
@@ -44,11 +37,10 @@ const createNotification = async ({
       });
 
       if (recentDup) {
-        return recentDup; // Prevent spamming duplicate notifications
+        return recentDup;
       }
     }
 
-    // 2. Insert notification record into PostgreSQL with PENDING status
     const notification = await prisma.notification.create({
       data: {
         userId,
@@ -62,7 +54,6 @@ const createNotification = async ({
       },
     });
 
-    // 2b. Realtime Socket.IO emission to recipient (Failure-Isolated)
     socketService.emitToUser(notification.userId, 'notification:new', {
       notificationId: notification.id,
       recipientId: notification.userId,
@@ -74,7 +65,6 @@ const createNotification = async ({
       timestamp: new Date().toISOString(),
     });
 
-    // 3. Attempt Email Delivery if channel is EMAIL or if user has email configured
     if (channel === 'EMAIL' || emailData) {
       const user = await prisma.user.findUnique({
         where: { id: userId },
@@ -130,7 +120,6 @@ const createNotification = async ({
             adminNotes: emailData?.adminNotes,
           });
         } else {
-          // Generic fallback send
           dispatchRes = await emailService.sendEmail({
             to: recipientEmail,
             subject: title,
@@ -139,7 +128,6 @@ const createNotification = async ({
           });
         }
 
-        // 4. Update status according to email result
         if (dispatchRes.success) {
           return await prisma.notification.update({
             where: { id: notification.id },
@@ -162,16 +150,11 @@ const createNotification = async ({
 
     return notification;
   } catch (err) {
-    // CRITICAL ZERO-REGRESSION & FAILURE ISOLATION RULE:
-    // Never throw error or crash business operation if notification creation fails!
     console.error('⚠️ [NOTIFICATION SERVICE ERROR]:', err.message);
     return null;
   }
 };
 
-/**
- * Get User Notifications (Paginated & Ownership Enforced)
- */
 const getUserNotifications = async (userId, { page = 1, limit = 10 }) => {
   const pageNum = Math.max(1, parseInt(page, 10) || 1);
   const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 10));
@@ -198,9 +181,6 @@ const getUserNotifications = async (userId, { page = 1, limit = 10 }) => {
   };
 };
 
-/**
- * Get Unread Notification Count for User
- */
 const getUnreadCount = async (userId) => {
   const count = await prisma.notification.count({
     where: {
@@ -213,9 +193,6 @@ const getUnreadCount = async (userId) => {
   return { count };
 };
 
-/**
- * Mark Notification as Read (Strict Server-Side Ownership Enforced)
- */
 const markAsRead = async (notificationId, userId) => {
   const notification = await prisma.notification.findUnique({
     where: { id: notificationId },
@@ -230,7 +207,7 @@ const markAsRead = async (notificationId, userId) => {
   }
 
   if (notification.readAt || notification.status === 'READ') {
-    return { notification }; // Idempotent success if already read
+    return { notification };
   }
 
   const updated = await prisma.notification.update({
@@ -244,9 +221,6 @@ const markAsRead = async (notificationId, userId) => {
   return { notification: updated };
 };
 
-/**
- * Admin: Retry Failed Email Notification
- */
 const retryFailedNotification = async (notificationId) => {
   const notification = await prisma.notification.findUnique({
     where: { id: notificationId },

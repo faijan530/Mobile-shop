@@ -17,7 +17,6 @@ const PartCard = ({ part }) => {
 
   const priceFormatted = formatCurrency(part.price);
 
-  // Dynamic Stock Status Determination
   const quantity = Number(part.quantity ?? 0);
   const minStock = Number(part.minimumStock ?? 5);
 
@@ -38,7 +37,7 @@ const PartCard = ({ part }) => {
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 sm:p-4 hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group overflow-hidden h-full">
       <div className="space-y-3">
-        {/* Top Header: Category Tag / Wishlist Heart */}
+
         <div className="flex items-center justify-between gap-2">
           {part.category?.name ? (
             <span className="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md truncate max-w-[140px]">
@@ -67,7 +66,6 @@ const PartCard = ({ part }) => {
           </button>
         </div>
 
-        {/* Thumbnail / Part Image */}
         <Link to={`/parts/${part.id}`} className="block relative w-full h-40 sm:h-44 bg-slate-50/50 rounded-xl overflow-hidden p-2 group-hover:bg-blue-50/20 transition-colors">
           <ProductImage
             src={part.imageUrl}
@@ -77,7 +75,6 @@ const PartCard = ({ part }) => {
           />
         </Link>
 
-        {/* Part Number & Title */}
         <div className="space-y-1">
           {part.partNumber && (
             <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
@@ -92,14 +89,12 @@ const PartCard = ({ part }) => {
         </div>
       </div>
 
-      {/* Price & Action Section */}
       <div className="pt-3 border-t border-slate-100 mt-3 space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
             {priceFormatted}
           </span>
 
-          {/* Stock badge */}
           <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full border shrink-0 ${stockStatusClass}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} />
             {stockStatusLabel}

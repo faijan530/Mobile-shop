@@ -7,11 +7,6 @@ const { parsePagination } = require('../utils/pagination');
 const notificationService = require('./notification.service');
 const env = require('../config/env');
 
-/**
- * Handle forgot password request securely.
- * Accepts Email OR Mobile Number.
- * Always returns generic success response regardless of account existence.
- */
 const forgotPassword = async (identifierInput) => {
   if (!identifierInput || typeof identifierInput !== 'string') {
     return {
@@ -33,11 +28,8 @@ const forgotPassword = async (identifierInput) => {
   });
 
   if (user) {
-    // Generate cryptographically secure random token
     const resetToken = crypto.randomBytes(32).toString('hex');
-    // Store only SHA-256 hash of token in database
     const resetTokenHash = crypto.createHash('sha256').update(resetToken).digest('hex');
-    // Token expires in 1 hour
     const resetTokenExpiresAt = new Date(Date.now() + 60 * 60 * 1000);
 
     await prisma.user.update({
@@ -48,7 +40,6 @@ const forgotPassword = async (identifierInput) => {
       },
     });
 
-    // Create & dispatch Password Reset Notification asynchronously (Failure Isolated)
     if (user.email) {
       const resetUrl = `${env.CLIENT_URL || 'http://localhost:5173'}/reset-password?token=${resetToken}`;
       notificationService.createNotification({
@@ -60,8 +51,6 @@ const forgotPassword = async (identifierInput) => {
         emailData: { resetUrl },
       }).catch((err) => console.error('⚠️ [ASYNC BACKGROUND ERROR]:', err?.message || err));
     } else {
-      // System notification for mobile-only accounts
-      // Note: Actual SMS delivery requires an external SMS gateway provider configuration
       notificationService.createNotification({
         userId: user.id,
         type: 'PASSWORD_RESET',
@@ -77,9 +66,6 @@ const forgotPassword = async (identifierInput) => {
   };
 };
 
-/**
- * Reset user password using token
- */
 const resetPassword = async ({ token, newPassword }) => {
   const resetTokenHash = crypto.createHash('sha256').update(token).digest('hex');
 
@@ -100,10 +86,8 @@ const resetPassword = async ({ token, newPassword }) => {
     );
   }
 
-  // Hash new password using bcrypt
   const hashedPassword = await hashPassword(newPassword);
 
-  // Update password and invalidate reset token
   await prisma.user.update({
     where: { id: user.id },
     data: {
@@ -118,9 +102,6 @@ const resetPassword = async ({ token, newPassword }) => {
   };
 };
 
-/**
- * Change current user password (Authenticated)
- */
 const changePassword = async (userId, { currentPassword, newPassword }) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -130,7 +111,6 @@ const changePassword = async (userId, { currentPassword, newPassword }) => {
     throw new AppError('User not found', HTTP_STATUS.NOT_FOUND, ERROR_CODES.NOT_FOUND);
   }
 
-  // Verify current password
   const isMatch = await comparePassword(currentPassword, user.password);
   if (!isMatch) {
     throw new AppError(
@@ -140,7 +120,6 @@ const changePassword = async (userId, { currentPassword, newPassword }) => {
     );
   }
 
-  // Hash new password
   const hashedPassword = await hashPassword(newPassword);
 
   await prisma.user.update({
@@ -155,9 +134,6 @@ const changePassword = async (userId, { currentPassword, newPassword }) => {
   };
 };
 
-/**
- * Get authenticated user profile
- */
 const getUserProfile = async (userId) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -180,9 +156,6 @@ const getUserProfile = async (userId) => {
   return user;
 };
 
-/**
- * Update authenticated user profile (Permitted fields only: name, mobileNumber)
- */
 const updateUserProfile = async (userId, data) => {
   const allowedData = {};
 
@@ -191,7 +164,6 @@ const updateUserProfile = async (userId, data) => {
     allowedData.mobileNumber = data.mobileNumber ? data.mobileNumber.trim() : null;
   }
 
-  // Check unique mobileNumber constraint if changed
   if (allowedData.mobileNumber) {
     const existing = await prisma.user.findFirst({
       where: {
@@ -227,9 +199,6 @@ const updateUserProfile = async (userId, data) => {
   return updatedUser;
 };
 
-/**
- * Super Admin: Get paginated list of users with search filter
- */
 const getAdminUsers = async (query) => {
   const { page, limit, skip } = parsePagination(query);
   const search = query.search ? query.search.trim() : null;
@@ -289,9 +258,6 @@ const getAdminUsers = async (query) => {
   };
 };
 
-/**
- * Super Admin: Get user details by ID
- */
 const getAdminUserById = async (id) => {
   const user = await prisma.user.findUnique({
     where: { id },
@@ -320,9 +286,6 @@ const getAdminUserById = async (id) => {
   return user;
 };
 
-/**
- * Super Admin: Update customer details
- */
 const adminUpdateUser = async (id, data) => {
   const targetUser = await prisma.user.findUnique({ where: { id } });
   if (!targetUser) {
@@ -353,17 +316,12 @@ const adminUpdateUser = async (id, data) => {
   return updatedUser;
 };
 
-/**
- * Super Admin: Update user active status (Activate / Deactivate)
- * Protects initial Super Admin from accidental deactivation.
- */
 const adminUpdateUserStatus = async (id, data) => {
   const targetUser = await prisma.user.findUnique({ where: { id } });
   if (!targetUser) {
     throw new AppError('User not found', HTTP_STATUS.NOT_FOUND, ERROR_CODES.NOT_FOUND);
   }
 
-  // Protect Super Admin from deactivation
   if (targetUser.role === ROLES.SUPER_ADMIN) {
     throw new AppError(
       'Super Admin account status cannot be deactivated or modified',
@@ -406,9 +364,6 @@ const adminUpdateUserStatus = async (id, data) => {
   return updatedUser;
 };
 
-/**
- * DPDP Act Compliance: Export full user personal data (Data Principal Right)
- */
 const exportUserData = async (userId) => {
   const user = await prisma.user.findUnique({
     where: { id: userId },
@@ -473,10 +428,6 @@ const exportUserData = async (userId) => {
   };
 };
 
-/**
- * DPDP Act Compliance: Withdraw optional consent (e.g. MARKETING_COMMUNICATION)
- * CRITICAL FIX: Does NOT deactivate or suspend user account login (isActive remains untouched)
- */
 const withdrawConsent = async (userId, data = {}) => {
   const targetUser = await prisma.user.findUnique({ where: { id: userId } });
   if (!targetUser) {
@@ -486,7 +437,6 @@ const withdrawConsent = async (userId, data = {}) => {
   const purpose = data.purpose || 'MARKETING_COMMUNICATION';
   const reason = data.reason || 'Consent withdrawn via privacy preferences';
 
-  // Audit consent withdrawal event
   const { createAuditLog } = require('./audit.service');
   createAuditLog({
     userId,
@@ -497,7 +447,6 @@ const withdrawConsent = async (userId, data = {}) => {
     newValue: { purpose, status: 'WITHDRAWN', reason },
   });
 
-  // Record structured ConsentRecord if Prisma model is active
   if (prisma.consentRecord) {
     try {
       const targetPurpose = purpose === 'ESSENTIAL_SERVICE' ? 'ESSENTIAL_SERVICE' : 'MARKETING_COMMUNICATION';
@@ -536,10 +485,6 @@ const withdrawConsent = async (userId, data = {}) => {
   };
 };
 
-/**
- * DPDP Act Compliance: Request Account / Data Erasure
- * CRITICAL FIX: Creates a PENDING auditable PrivacyRequest without immediate hard deletion or immediate account lockout.
- */
 const requestDataErasure = async (userId, data = {}) => {
   const targetUser = await prisma.user.findUnique({ where: { id: userId } });
   if (!targetUser) {
@@ -552,7 +497,6 @@ const requestDataErasure = async (userId, data = {}) => {
 
   const reason = data.reason || 'Data erasure requested by customer';
 
-  // Audit data erasure request
   const { createAuditLog } = require('./audit.service');
   createAuditLog({
     userId,
@@ -562,7 +506,6 @@ const requestDataErasure = async (userId, data = {}) => {
     newValue: { status: 'PENDING', reason },
   });
 
-  // Record PrivacyRequest if model is active
   if (prisma.privacyRequest) {
     try {
       const existingRequest = await prisma.privacyRequest.findFirst({

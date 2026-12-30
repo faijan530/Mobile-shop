@@ -1,19 +1,11 @@
 const { prisma } = require('../config/database');
 const { ROLES } = require('../utils/constants');
 
-/**
- * Super Admin Dashboard Service
- * Aggregates statistics and metrics across Users, Mobiles, Parts, Enquiries, and Service Requests.
- */
-
-/**
- * Helper to get low stock parts count at database level
- */
 const getLowStockCount = async () => {
   try {
     const res = await prisma.$queryRaw`
-      SELECT COUNT(*)::int as count 
-      FROM parts 
+      SELECT COUNT(*)::int as count
+      FROM parts
       WHERE status = 'ACTIVE' AND quantity > 0 AND quantity <= "minimumStock"
     `;
     return res[0]?.count || 0;
@@ -26,9 +18,6 @@ const getLowStockCount = async () => {
   }
 };
 
-/**
- * Get comprehensive dashboard statistics
- */
 const getDashboardStatistics = async () => {
   const [
     userGroup,
@@ -65,7 +54,6 @@ const getDashboardStatistics = async () => {
     }),
   ]);
 
-  // Aggregate customer metrics
   let activeCustomers = 0;
   let inactiveCustomers = 0;
   userGroup.forEach((g) => {
@@ -74,7 +62,6 @@ const getDashboardStatistics = async () => {
   });
   const totalCustomers = activeCustomers + inactiveCustomers;
 
-  // Aggregate mobile metrics
   let activeMobiles = 0;
   let outOfStockMobiles = 0;
   let totalMobiles = 0;
@@ -84,7 +71,6 @@ const getDashboardStatistics = async () => {
     if (g.status === 'OUT_OF_STOCK') outOfStockMobiles = g._count;
   });
 
-  // Aggregate enquiry metrics
   const enquiryCounts = { NEW: 0, IN_PROGRESS: 0, RESPONDED: 0, RESOLVED: 0 };
   let totalEnquiries = 0;
   enquiryGroup.forEach((g) => {
@@ -94,7 +80,6 @@ const getDashboardStatistics = async () => {
     }
   });
 
-  // Aggregate service request metrics
   const requestCounts = { PENDING: 0, CONFIRMED: 0, PROCESSING: 0, COMPLETED: 0, CANCELLED: 0 };
   let totalRequests = 0;
   requestGroup.forEach((g) => {
@@ -140,9 +125,6 @@ const getDashboardStatistics = async () => {
   };
 };
 
-/**
- * Get recent enquiries for dashboard widget
- */
 const getRecentEnquiries = async (limit = 5) => {
   const take = Math.min(Math.max(parseInt(limit, 10) || 5, 1), 50);
 
@@ -174,9 +156,6 @@ const getRecentEnquiries = async (limit = 5) => {
   }));
 };
 
-/**
- * Get recent service requests for dashboard widget
- */
 const getRecentRequests = async (limit = 5) => {
   const take = Math.min(Math.max(parseInt(limit, 10) || 5, 1), 50);
 
@@ -226,9 +205,6 @@ const getRecentRequests = async (limit = 5) => {
   }));
 };
 
-/**
- * Get attention/alert items requiring admin action
- */
 const getAttentionItems = async () => {
   const [newEnquiriesCount, pendingRequestsCount, outOfStockPartsCount, lowStockPartsCount] =
     await Promise.all([

@@ -42,7 +42,6 @@ const formatPartForAdmin = (part) => {
 };
 
 const createPart = async (data, userId) => {
-  // Check category
   const category = await prisma.partCategory.findUnique({
     where: { id: data.categoryId },
   });
@@ -55,7 +54,6 @@ const createPart = async (data, userId) => {
     throw new AppError('Cannot create part under an inactive category', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.PART_CATEGORY_INACTIVE);
   }
 
-  // Check part number
   const existingPart = await prisma.part.findUnique({
     where: { partNumber: data.partNumber },
   });
@@ -128,7 +126,6 @@ const getParts = async (query = {}, userRole = ROLES.CUSTOMER) => {
     where.categoryId = query.categoryId;
   }
 
-  // Price Range Filter
   const minP = query.minPrice !== undefined ? Number(query.minPrice) : undefined;
   const maxP = query.maxPrice !== undefined ? Number(query.maxPrice) : undefined;
 
@@ -139,7 +136,6 @@ const getParts = async (query = {}, userRole = ROLES.CUSTOMER) => {
     where.price = priceFilter;
   }
 
-  // Multi-field Search (including category name)
   if (query.search) {
     const search = query.search.trim();
     where.OR = [
@@ -150,7 +146,6 @@ const getParts = async (query = {}, userRole = ROLES.CUSTOMER) => {
     ];
   }
 
-  // Parse Sorting
   let orderBy = { createdAt: 'desc' };
   const sortParam = query.sort?.toLowerCase();
   const sortByParam = query.sortBy?.toLowerCase();
@@ -205,7 +200,6 @@ const getParts = async (query = {}, userRole = ROLES.CUSTOMER) => {
     where.quantity = { gt: 0 };
   }
 
-  // Handle LOW_STOCK DB query or execution
   if (query.stockStatus === 'LOW_STOCK') {
     try {
       const [rawParts, totalRes] = await Promise.all([
@@ -239,7 +233,6 @@ const getParts = async (query = {}, userRole = ROLES.CUSTOMER) => {
         },
       };
     } catch (err) {
-      // Fallback if raw query is not supported
     }
   }
 
@@ -317,7 +310,6 @@ const updatePart = async (id, data) => {
     }
   }
 
-  // Explicitly construct update data WITHOUT quantity field!
   const updateData = {};
   if (data.categoryId !== undefined) updateData.categoryId = data.categoryId;
   if (data.name !== undefined) updateData.name = data.name;

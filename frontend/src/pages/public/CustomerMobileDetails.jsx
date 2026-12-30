@@ -109,7 +109,7 @@ const CustomerMobileDetails = () => {
   return (
     <CustomerLayout>
       <div className="space-y-6">
-        {/* Back Link */}
+
         <div>
           <Link to="/mobiles" className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-1" />
@@ -117,14 +117,12 @@ const CustomerMobileDetails = () => {
           </Link>
         </div>
 
-        {/* Top Overview Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs">
-          {/* Left Column: Image Gallery */}
+
           <div className="lg:col-span-5">
             <MobileImageGallery images={mobile.images} mobileName={mobile.name} />
           </div>
 
-          {/* Right Column: Pricing & Quick Highlights */}
           <div className="lg:col-span-7 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -145,7 +143,6 @@ const CustomerMobileDetails = () => {
                 )}
               </div>
 
-              {/* Price Banner */}
               <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 flex items-center justify-between">
                 <div>
                   <span className="text-xs font-medium text-slate-400 block">Pricing Details</span>
@@ -174,7 +171,6 @@ const CustomerMobileDetails = () => {
                 )}
               </div>
 
-              {/* Quick Spec Pills */}
               <div className="flex flex-wrap gap-2 pt-1">
                 {mobile.ram && (
                   <span className="px-3 py-1 text-xs font-semibold bg-slate-100/80 text-slate-700 rounded-lg">
@@ -194,7 +190,6 @@ const CustomerMobileDetails = () => {
               </div>
             </div>
 
-            {/* Action Entry Points */}
             <div className="pt-4 border-t border-slate-100 space-y-3">
               <Button
                 variant="primary"
@@ -224,7 +219,6 @@ const CustomerMobileDetails = () => {
           </div>
         </div>
 
-        {/* Detailed Specs Section */}
         <div className="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xs space-y-6">
           <h3 className="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-3">
             Full Specifications & Features
@@ -254,14 +248,12 @@ const CustomerMobileDetails = () => {
         </div>
       </div>
 
-      {/* Request Entry Point Modal */}
       <CreateRequestModal
         isOpen={isRequestModalOpen}
         onClose={() => setIsRequestModalOpen(false)}
         mobile={mobile}
       />
 
-      {/* Inquiry Entry Point Modal */}
       <CreateEnquiryModal
         isOpen={isEnquiryModalOpen}
         onClose={() => setIsEnquiryModalOpen(false)}

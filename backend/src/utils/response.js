@@ -1,8 +1,5 @@
 const { HTTP_STATUS, ERROR_CODES } = require('./constants');
 
-/**
- * Send a standardized success response.
- */
 const sendSuccess = (res, message = 'Success', data = {}, statusCode = HTTP_STATUS.OK) => {
   return res.status(statusCode).json({
     success: true,
@@ -11,9 +8,6 @@ const sendSuccess = (res, message = 'Success', data = {}, statusCode = HTTP_STAT
   });
 };
 
-/**
- * Send a standardized paginated list response.
- */
 const sendPaginated = (res, message = 'Data fetched successfully', data = [], pagination = {}, statusCode = HTTP_STATUS.OK) => {
   const { page = 1, limit = 10, total = 0 } = pagination;
   const totalPages = Math.ceil(total / limit) || 1;
@@ -31,9 +25,6 @@ const sendPaginated = (res, message = 'Data fetched successfully', data = [], pa
   });
 };
 
-/**
- * Send a standardized error response.
- */
 const sendError = (
   res,
   message = 'An error occurred',

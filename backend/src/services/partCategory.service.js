@@ -35,7 +35,6 @@ const getCategories = async (query = {}, userRole = ROLES.CUSTOMER) => {
 
   const where = {};
 
-  // Customer can only view ACTIVE categories
   if (userRole !== ROLES.SUPER_ADMIN) {
     where.status = 'ACTIVE';
   } else if (query.status) {

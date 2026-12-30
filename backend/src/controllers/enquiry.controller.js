@@ -8,10 +8,6 @@ const {
 const { sendSuccess, sendPaginated } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 
-/**
- * Customer creates a new enquiry.
- * customerId comes strictly from req.user.id.
- */
 const createEnquiry = async (req, res, next) => {
   try {
     const validatedData = createEnquirySchema.parse(req.body);
@@ -24,9 +20,6 @@ const createEnquiry = async (req, res, next) => {
   }
 };
 
-/**
- * Customer retrieves their own enquiry history.
- */
 const getMyEnquiries = async (req, res, next) => {
   try {
     const customerId = req.user.userId;
@@ -39,9 +32,6 @@ const getMyEnquiries = async (req, res, next) => {
   }
 };
 
-/**
- * Customer or Admin retrieves single enquiry details.
- */
 const getEnquiryById = async (req, res, next) => {
   try {
     const enquiry = await enquiryService.getEnquiryById(req.params.id, req.user);
@@ -51,9 +41,6 @@ const getEnquiryById = async (req, res, next) => {
   }
 };
 
-/**
- * Customer cancels their own enquiry.
- */
 const cancelEnquiry = async (req, res, next) => {
   try {
     const customerId = req.user.userId;
@@ -64,9 +51,6 @@ const cancelEnquiry = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin lists all customer enquiries with search, filters & pagination.
- */
 const getAdminEnquiries = async (req, res, next) => {
   try {
     const validatedQuery = enquiryQuerySchema.parse(req.query);
@@ -77,9 +61,6 @@ const getAdminEnquiries = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin responds to a customer enquiry.
- */
 const respondToEnquiry = async (req, res, next) => {
   try {
     const { response } = adminResponseSchema.parse(req.body);
@@ -92,9 +73,6 @@ const respondToEnquiry = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin updates enquiry status.
- */
 const updateEnquiryStatus = async (req, res, next) => {
   try {
     const { status } = updateEnquiryStatusSchema.parse(req.body);

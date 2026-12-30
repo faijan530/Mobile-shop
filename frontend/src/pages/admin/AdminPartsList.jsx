@@ -49,7 +49,6 @@ const AdminPartsList = () => {
   const [selectedStockStatus, setSelectedStockStatus] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Active Modals state
   const [selectedPart, setSelectedPart] = useState(null);
   const [isFormModalOpen, setIsFormModalOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -59,7 +58,6 @@ const AdminPartsList = () => {
   const [isAdjustmentOpen, setIsAdjustmentOpen] = useState(false);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
 
-  // Realtime Socket listener for Admin Parts List synchronization
   useEffect(() => {
     if (!socket) return;
 
@@ -79,7 +77,6 @@ const AdminPartsList = () => {
     };
   }, [socket, queryClient]);
 
-  // React Query: Part categories (Long-lived cache)
   const { data: categoryRes } = useQuery({
     queryKey: ['partCategories', { status: 'ACTIVE', limit: 100 }],
     queryFn: ({ signal }) => partsService.getPartCategories({ status: 'ACTIVE', limit: 100 }, { signal }),
@@ -87,7 +84,6 @@ const AdminPartsList = () => {
   });
   const categories = categoryRes?.data || [];
 
-  // React Query: Admin Parts list (Medium cache + signal cancellation)
   const adminPartQueryParams = {
     page: currentPage,
     limit: 10,
@@ -153,7 +149,7 @@ const AdminPartsList = () => {
 
   return (
     <AdminLayout title="Spare Parts & Inventory Management">
-      {/* Modals */}
+
       <PartFormModal
         isOpen={isFormModalOpen}
         onClose={() => setIsFormModalOpen(false)}
@@ -212,7 +208,6 @@ const AdminPartsList = () => {
         </>
       )}
 
-      {/* Action Header & Quick Links Bar */}
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div>
@@ -253,7 +248,6 @@ const AdminPartsList = () => {
           </div>
         </div>
 
-        {/* Filter Controls */}
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row items-end justify-between gap-4">
           <div className="relative w-full md:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -327,7 +321,6 @@ const AdminPartsList = () => {
           </div>
         </div>
 
-        {/* Data Table Body */}
         {loading ? (
           <div className="bg-white rounded-2xl border border-slate-200/80 p-16">
             <Loader text="Loading inventory parts..." />
@@ -369,7 +362,7 @@ const AdminPartsList = () => {
 
                     return (
                       <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
-                        {/* Part Name & Thumbnail */}
+
                         <td className="px-5 py-3.5">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-slate-100 rounded-xl border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
@@ -393,22 +386,18 @@ const AdminPartsList = () => {
                           </div>
                         </td>
 
-                        {/* Part Number */}
                         <td className="px-5 py-3.5 font-mono text-[11px] font-bold text-slate-600">
                           {p.partNumber}
                         </td>
 
-                        {/* Category */}
                         <td className="px-5 py-3.5 font-medium text-slate-600">
                           {p.category?.name || 'Unassigned'}
                         </td>
 
-                        {/* Price */}
                         <td className="px-5 py-3.5 text-right font-bold text-slate-900 font-mono">
                           ₹{priceFormatted}
                         </td>
 
-                        {/* Quantity */}
                         <td className="px-5 py-3.5 text-center">
                           <span
                             className={`inline-block px-2.5 py-1 rounded-lg font-mono font-bold text-xs ${
@@ -423,25 +412,21 @@ const AdminPartsList = () => {
                           </span>
                         </td>
 
-                        {/* Minimum Stock */}
                         <td className="px-5 py-3.5 text-center font-mono text-slate-500">
                           {p.minimumStock}
                         </td>
 
-                        {/* Stock Status Badge */}
                         <td className="px-5 py-3.5 text-center whitespace-nowrap">
                           <PartStatusBadge status={p.stockStatus} />
                         </td>
 
-                        {/* Record Status Badge */}
                         <td className="px-5 py-3.5 text-center whitespace-nowrap">
                           <PartStatusBadge status={p.status} type="record" />
                         </td>
 
-                        {/* Action Buttons */}
                         <td className="px-5 py-3.5 text-right whitespace-nowrap">
                           <div className="flex items-center justify-end gap-1.5">
-                            {/* Stock In */}
+
                             <button
                               onClick={() => handleOpenStockIn(p)}
                               className="p-1.5 text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors"
@@ -450,7 +435,6 @@ const AdminPartsList = () => {
                               <ArrowDownLeft className="w-4 h-4" />
                             </button>
 
-                            {/* Stock Out */}
                             <button
                               onClick={() => handleOpenStockOut(p)}
                               className="p-1.5 text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors"
@@ -459,7 +443,6 @@ const AdminPartsList = () => {
                               <ArrowUpRight className="w-4 h-4" />
                             </button>
 
-                            {/* Adjustment */}
                             <button
                               onClick={() => handleOpenAdjustment(p)}
                               className="p-1.5 text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
@@ -468,7 +451,6 @@ const AdminPartsList = () => {
                               <SlidersHorizontal className="w-4 h-4" />
                             </button>
 
-                            {/* History */}
                             <button
                               onClick={() => handleOpenHistory(p)}
                               className="p-1.5 text-purple-600 hover:text-purple-700 bg-purple-50 hover:bg-purple-100 rounded-lg transition-colors"
@@ -477,7 +459,6 @@ const AdminPartsList = () => {
                               <History className="w-4 h-4" />
                             </button>
 
-                            {/* Edit */}
                             <button
                               onClick={() => handleOpenEdit(p)}
                               className="p-1.5 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
@@ -486,7 +467,6 @@ const AdminPartsList = () => {
                               <Edit className="w-4 h-4" />
                             </button>
 
-                            {/* View Details */}
                             <Link
                               to={`/admin/parts/${p.id}`}
                               className="p-1.5 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
@@ -495,7 +475,6 @@ const AdminPartsList = () => {
                               <Eye className="w-4 h-4" />
                             </Link>
 
-                            {/* Delete/Status Toggle */}
                             <button
                               onClick={() => handleOpenDelete(p)}
                               className="p-1.5 text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors"
@@ -512,7 +491,6 @@ const AdminPartsList = () => {
               </table>
             </div>
 
-            {/* Pagination Footer */}
             {pagination.totalPages > 1 && (
               <div className="p-4 border-t border-slate-200 bg-slate-50/50">
                 <Pagination

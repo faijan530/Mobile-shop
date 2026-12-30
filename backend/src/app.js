@@ -16,27 +16,21 @@ const { compressionMiddleware } = require('./middleware/compression.middleware')
 
 const app = express();
 
-// Performance Monitoring & Slow Request Logging
 app.use(performanceMiddleware);
 
-// JSON / Text Response Compression
 app.use(compressionMiddleware);
 
-// Request ID Correlation Middleware
 app.use(requestIdMiddleware);
 
-// Security HTTP Headers
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
 }));
 
-// CORS Configuration — Dynamic and Production Safe
 const rawOrigins = env.CLIENT_URL || 'http://localhost:5173';
 const allowedOrigins = rawOrigins.split(',').map((url) => url.trim().replace(/\/$/, ''));
 
 const corsOptions = {
   origin: (origin, callback) => {
-    // Allow server-to-server or non-browser tools (e.g. Postman, Mobile apps)
     if (!origin) return callback(null, true);
 
     const normalizedOrigin = origin.replace(/\/$/, '');
@@ -59,27 +53,21 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-// Body Parsing Middleware
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Static file serving for uploads
 app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
-// Request Logging
 if (env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 } else {
   app.use(morgan('combined'));
 }
 
-// Swagger / OpenAPI Documentation Route
 setupSwagger(app);
 
-// Mount API v1 Routes
 app.use('/api/v1', apiRoutes);
 
-// 404 Route Not Found Handler
 app.use((req, res) => {
   return sendError(
     res,
@@ -89,7 +77,6 @@ app.use((req, res) => {
   );
 });
 
-// Centralized Global Error Handler Middleware
 app.use(errorHandler);
 
 module.exports = app;

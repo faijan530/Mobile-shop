@@ -22,7 +22,7 @@ const MobileImageGallery = ({ images = [], mobileName = 'Mobile' }) => {
 
   return (
     <div className="space-y-3 sm:space-y-4">
-      {/* Main Preview Container */}
+
       <div className="relative w-full h-72 sm:h-96 bg-slate-50/80 rounded-2xl border border-slate-200/80 p-4 flex items-center justify-center overflow-hidden shadow-xs group">
         <img
           src={selectedImage}
@@ -35,7 +35,6 @@ const MobileImageGallery = ({ images = [], mobileName = 'Mobile' }) => {
         />
       </div>
 
-      {/* Thumbnail Carousel Selector */}
       {images.length > 1 && (
         <div className="flex items-center gap-2.5 overflow-x-auto pb-1.5 scrollbar-thin">
           {images.map((img, idx) => {

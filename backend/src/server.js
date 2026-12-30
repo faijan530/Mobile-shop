@@ -11,12 +11,10 @@ let server;
 
 const startServer = async () => {
   try {
-    // Seed initial Super Admin if not present
     await seedInitialSuperAdmin();
 
     const httpServer = http.createServer(app);
 
-    // Initialize Socket.IO Server attached to HTTP Server (Failure Isolated)
     try {
       initSocket(httpServer);
       console.log('⚡ Socket.IO Realtime Engine initialized');
@@ -36,7 +34,6 @@ const startServer = async () => {
   }
 };
 
-// Graceful Shutdown Handler
 const gracefulShutdown = async (signal) => {
   console.log(`\n⚠️  Received ${signal}. Initiating graceful shutdown...`);
   if (server) {
@@ -52,7 +49,6 @@ const gracefulShutdown = async (signal) => {
   }
 };
 
-// Unhandled Rejection & Uncaught Exception Handlers
 process.on('unhandledRejection', (reason, promise) => {
   console.error('💥 Unhandled Rejection at:', promise, 'reason:', reason);
 });

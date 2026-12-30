@@ -20,7 +20,6 @@ const CustomerMyEnquiries = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Selected enquiry for details modal
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
@@ -53,8 +52,7 @@ const CustomerMyEnquiries = () => {
       setActionError('');
       const res = await enquiryService.cancelEnquiry(enquiryId);
       const updated = res.data?.enquiry || res.data;
-      
-      // Update local state
+
       setEnquiries((prev) => prev.map((e) => (e.id === enquiryId ? updated : e)));
       if (selectedEnquiry?.id === enquiryId) {
         setSelectedEnquiry(updated);
@@ -87,7 +85,6 @@ const CustomerMyEnquiries = () => {
     <CustomerLayout>
       <Breadcrumb />
 
-      {/* Header Banner */}
       <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl mb-6 relative overflow-hidden border border-slate-800 shadow-sm">
         <div className="absolute -right-10 -top-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -103,7 +100,6 @@ const CustomerMyEnquiries = () => {
         </div>
       </div>
 
-      {/* Filter Tabs (iOS Segmented Control) */}
       <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 mb-6 flex items-center gap-1 overflow-x-auto scrollbar-none">
         <button
           onClick={() => { setStatusFilter(''); setCurrentPage(1); }}
@@ -130,7 +126,6 @@ const CustomerMyEnquiries = () => {
         ))}
       </div>
 
-      {/* Content Layout */}
       {isLoading ? (
         <div className="py-20">
           <Loader text="Loading your inquiries..." />
@@ -148,7 +143,7 @@ const CustomerMyEnquiries = () => {
         />
       ) : (
         <div className="space-y-6">
-          {/* Desktop Table View */}
+
           <div className="hidden md:block bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 uppercase tracking-wider font-semibold">
@@ -202,7 +197,6 @@ const CustomerMyEnquiries = () => {
             </table>
           </div>
 
-          {/* Mobile Responsive Cards */}
           <div className="md:hidden space-y-4">
             {enquiries.map((enq) => (
               <div key={enq.id} className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3.5">
@@ -237,7 +231,6 @@ const CustomerMyEnquiries = () => {
             ))}
           </div>
 
-          {/* Pagination */}
           {pagination.totalPages > 1 && (
             <div className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs">
               <Pagination
@@ -252,7 +245,6 @@ const CustomerMyEnquiries = () => {
         </div>
       )}
 
-      {/* Customer Enquiry Details & Cancellation Modal */}
       {selectedEnquiry && (
         <Modal
           isOpen={isDetailsModalOpen}
@@ -268,7 +260,6 @@ const CustomerMyEnquiries = () => {
               </div>
             )}
 
-            {/* Header Summary */}
             <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Current Status</span>
@@ -282,7 +273,6 @@ const CustomerMyEnquiries = () => {
               </div>
             </div>
 
-            {/* Attached Product Preview */}
             {selectedEnquiry.mobile && (
               <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl flex items-center gap-3">
                 <div className="p-2.5 bg-blue-600 text-white rounded-xl">
@@ -307,7 +297,6 @@ const CustomerMyEnquiries = () => {
               </div>
             )}
 
-            {/* Question Box */}
             <div className="space-y-1.5">
               <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Subject</h4>
               <p className="text-sm font-bold text-slate-900">{selectedEnquiry.subject}</p>
@@ -316,7 +305,6 @@ const CustomerMyEnquiries = () => {
               </div>
             </div>
 
-            {/* Admin Official Response Box */}
             <div className="space-y-2 pt-3 border-t border-slate-100">
               <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                 <MessageSquare className="w-4 h-4 text-blue-600" />
@@ -343,7 +331,6 @@ const CustomerMyEnquiries = () => {
               )}
             </div>
 
-            {/* Actions */}
             <div className="flex items-center justify-between pt-3 border-t border-slate-100">
               {['NEW', 'IN_PROGRESS'].includes(selectedEnquiry.status) ? (
                 <Button

@@ -7,7 +7,6 @@ const prisma = new PrismaClient({
 
 const checkDatabaseHealth = async () => {
   try {
-    // Perform simple query to verify connection
     await prisma.$queryRaw`SELECT 1`;
     return { isConnected: true, message: 'Database connection healthy' };
   } catch (error) {

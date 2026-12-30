@@ -5,9 +5,6 @@ const AppError = require('../middleware/error.middleware').AppError;
 const { HTTP_STATUS, ERROR_CODES, ROLES } = require('../utils/constants');
 const socketService = require('./socket.service');
 
-/**
- * Create a new mobile listing (Super Admin only).
- */
 const createMobile = async (data) => {
   const {
     brandId,
@@ -30,7 +27,6 @@ const createMobile = async (data) => {
     featured = false,
   } = data;
 
-  // Validate Brand existence and active status
   const brand = await prisma.brand.findUnique({ where: { id: brandId } });
   if (!brand) {
     throw new AppError('Brand not found', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.INVALID_BRAND);
@@ -39,7 +35,6 @@ const createMobile = async (data) => {
     throw new AppError('Cannot create mobile listing for an inactive brand', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.BRAND_INACTIVE);
   }
 
-  // Validate Pricing
   const numericPrice = Number(price);
   const numericSellingPrice = sellingPrice !== undefined && sellingPrice !== null ? Number(sellingPrice) : null;
 
@@ -50,7 +45,6 @@ const createMobile = async (data) => {
     throw new AppError('Selling price must be greater than 0 and less than or equal to regular price', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.INVALID_MOBILE_PRICE);
   }
 
-  // Generate Unique Slug
   let slug = generateSlug(name);
   const slugExists = await prisma.mobile.findUnique({ where: { slug } });
   if (slugExists) {
@@ -98,18 +92,12 @@ const createMobile = async (data) => {
   return mobile;
 };
 
-/**
- * Get paginated list of mobiles.
- * CUSTOMER: Returns ACTIVE / OUT_OF_STOCK mobiles under ACTIVE brands only.
- * SUPER_ADMIN: Can filter by status, brandId, featured, search and view all records.
- */
 const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
   const search = query.search?.trim();
 
   const where = {};
 
-  // Role visibility restriction
   if (userRole !== ROLES.SUPER_ADMIN) {
     where.status = { in: ['ACTIVE', 'OUT_OF_STOCK'] };
     where.brand = { status: 'ACTIVE' };
@@ -122,17 +110,14 @@ const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
     }
   }
 
-  // Brand Filter
   if (query.brandId) {
     where.brandId = query.brandId;
   }
 
-  // Featured Filter
   if (query.featured !== undefined) {
     where.featured = query.featured === 'true' || query.featured === true;
   }
 
-  // Specification Filters
   if (query.ram) {
     where.ram = { contains: query.ram.trim(), mode: 'insensitive' };
   }
@@ -152,7 +137,6 @@ const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
     where.color = { contains: query.color.trim(), mode: 'insensitive' };
   }
 
-  // Price Range Filter
   const minP = query.minPrice !== undefined ? Number(query.minPrice) : undefined;
   const maxP = query.maxPrice !== undefined ? Number(query.maxPrice) : undefined;
 
@@ -163,7 +147,6 @@ const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
     where.price = priceFilter;
   }
 
-  // Multi-field Search
   if (search) {
     where.OR = [
       { name: { contains: search, mode: 'insensitive' } },
@@ -177,7 +160,6 @@ const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
     ];
   }
 
-  // Parse Sorting
   let orderBy = { createdAt: 'desc' };
   const sortParam = query.sort?.toLowerCase();
   const sortByParam = query.sortBy?.toLowerCase();
@@ -250,9 +232,6 @@ const getMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
   };
 };
 
-/**
- * Get featured mobiles for catalog.
- */
 const getFeaturedMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
 
@@ -293,9 +272,6 @@ const getFeaturedMobiles = async (query = {}, userRole = ROLES.CUSTOMER) => {
   };
 };
 
-/**
- * Get mobile model details by ID.
- */
 const getMobileById = async (id, userRole = ROLES.CUSTOMER) => {
   const mobile = await prisma.mobile.findUnique({
     where: { id },
@@ -322,9 +298,6 @@ const getMobileById = async (id, userRole = ROLES.CUSTOMER) => {
   return mobile;
 };
 
-/**
- * Update mobile details (Super Admin only).
- */
 const updateMobile = async (id, data) => {
   const mobile = await prisma.mobile.findUnique({ where: { id } });
 
@@ -334,7 +307,6 @@ const updateMobile = async (id, data) => {
 
   const updateData = {};
 
-  // Brand update check
   if (data.brandId && data.brandId !== mobile.brandId) {
     const brand = await prisma.brand.findUnique({ where: { id: data.brandId } });
     if (!brand) {
@@ -346,7 +318,6 @@ const updateMobile = async (id, data) => {
     updateData.brandId = data.brandId;
   }
 
-  // Price validation
   const currentPrice = data.price !== undefined ? Number(data.price) : Number(mobile.price);
   const currentSellingPrice = data.sellingPrice !== undefined ? (data.sellingPrice !== null ? Number(data.sellingPrice) : null) : (mobile.sellingPrice !== null ? Number(mobile.sellingPrice) : null);
 
@@ -360,7 +331,6 @@ const updateMobile = async (id, data) => {
   if (data.price !== undefined) updateData.price = currentPrice;
   if (data.sellingPrice !== undefined) updateData.sellingPrice = currentSellingPrice;
 
-  // Name & Slug update
   if (data.name && data.name.trim() !== mobile.name) {
     updateData.name = data.name.trim();
     let newSlug = generateSlug(data.name.trim());
@@ -373,7 +343,6 @@ const updateMobile = async (id, data) => {
     updateData.slug = newSlug;
   }
 
-  // Direct String & Specification Fields
   const allowedFields = [
     'modelNumber', 'description', 'ram', 'storage', 'processor',
     'display', 'frontCamera', 'rearCamera', 'battery', 'operatingSystem',
@@ -416,9 +385,6 @@ const updateMobile = async (id, data) => {
   return updatedMobile;
 };
 
-/**
- * Update mobile status (Super Admin only).
- */
 const updateMobileStatus = async (id, status) => {
   const mobile = await prisma.mobile.findUnique({ where: { id } });
 
@@ -456,9 +422,6 @@ const updateMobileStatus = async (id, status) => {
   return updatedMobile;
 };
 
-/**
- * Update mobile featured status (Super Admin only).
- */
 const updateFeaturedStatus = async (id, featured) => {
   const mobile = await prisma.mobile.findUnique({ where: { id } });
 

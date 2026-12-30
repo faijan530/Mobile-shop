@@ -6,7 +6,6 @@ const { ROLES } = require('../utils/constants');
 
 const router = express.Router();
 
-// Super Admin Only Enquiry Management Routes
 router.use(authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN));
 
 router.get('/', enquiryController.getAdminEnquiries);

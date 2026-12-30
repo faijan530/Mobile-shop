@@ -13,17 +13,14 @@ import catalogService from '../../services/catalog.service';
 import partsService from '../../services/parts.service';
 
 const Home = () => {
-  // Dynamic State: Mobiles
   const [mobiles, setMobiles] = useState([]);
   const [isLoadingMobiles, setIsLoadingMobiles] = useState(true);
   const [mobilesError, setMobilesError] = useState(null);
 
-  // Dynamic State: Categories / Brands
   const [categories, setCategories] = useState([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState(true);
   const [categoriesError, setCategoriesError] = useState(null);
 
-  // Fetch Mobiles (Featured first, fallback to active catalog)
   const fetchMobiles = async () => {
     setIsLoadingMobiles(true);
     setMobilesError(null);
@@ -45,7 +42,6 @@ const Home = () => {
     }
   };
 
-  // Fetch Categories & Brands dynamically from backend
   const fetchCategories = async () => {
     setIsLoadingCategories(true);
     setCategoriesError(null);
@@ -92,10 +88,9 @@ const Home = () => {
   return (
     <CustomerLayout>
       <div className="space-y-8 sm:space-y-12">
-        {/* 1. Hero Section */}
+
         <HeroSection />
 
-        {/* 2. Shop by Category (Dynamic from Backend) */}
         <CategorySection
           categories={categories}
           isLoading={isLoadingCategories}
@@ -103,9 +98,8 @@ const Home = () => {
           onRetry={fetchCategories}
         />
 
-        {/* 3. Side-by-Side Dual Section: Featured Mobiles + Repair & Service Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left: Featured Mobiles (7 cols) */}
+
           <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
             <ScrollReveal>
               <div className="flex items-center justify-between">
@@ -131,7 +125,6 @@ const Home = () => {
               </div>
             </ScrollReveal>
 
-            {/* Mobiles Grid */}
             {isLoadingMobiles ? (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
                 <ProductSkeleton count={4} isPart={false} />
@@ -176,13 +169,11 @@ const Home = () => {
             )}
           </div>
 
-          {/* Right: Need a Repair or Service? (5 cols) */}
           <div className="lg:col-span-5">
             <ServiceSection />
           </div>
         </div>
 
-        {/* 4. Bottom Customer Trust & Stats Strip */}
         <StatsStrip />
       </div>
     </CustomerLayout>

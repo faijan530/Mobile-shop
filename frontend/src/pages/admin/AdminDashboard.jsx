@@ -41,7 +41,6 @@ const formatDate = (dateStr) => {
   });
 };
 
-/* ─── Stat Card Component ─── */
 const StatCard = ({ label, value, subtext, icon: Icon, color, href }) => {
   const colorMap = {
     blue:   { bg: 'bg-blue-50', text: 'text-blue-600', ring: 'ring-blue-100', accent: 'text-blue-600' },
@@ -75,7 +74,6 @@ const StatCard = ({ label, value, subtext, icon: Icon, color, href }) => {
   return content;
 };
 
-/* ─── Attention Card Component ─── */
 const AttentionCard = ({ label, value, subtitle, icon: Icon, color, href }) => {
   const colorMap = {
     amber:  { bg: 'bg-gradient-to-br from-amber-50 to-orange-50', border: 'border-amber-200/80', iconBg: 'bg-amber-100', iconText: 'text-amber-700', valueText: 'text-amber-900', labelText: 'text-amber-800', subtitleText: 'text-amber-600' },
@@ -106,7 +104,6 @@ const AttentionCard = ({ label, value, subtitle, icon: Icon, color, href }) => {
 const AdminDashboard = () => {
   const queryClient = useQueryClient();
 
-  // React Query: Single optimized dashboard API + recent feeds
   const {
     data: dashRes,
     isLoading: isDashLoading,
@@ -153,7 +150,7 @@ const AdminDashboard = () => {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        {/* Dashboard Header */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5 mb-1">
@@ -212,7 +209,7 @@ const AdminDashboard = () => {
           </div>
         ) : (
           <>
-            {/* Metrics Grid */}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <StatCard
                 label="Registered Customers"
@@ -282,7 +279,6 @@ const AdminDashboard = () => {
               />
             </div>
 
-            {/* Attention Needed Banner Cards */}
             {attention && (
               <div>
                 <div className="flex items-center gap-2 mb-3">
@@ -326,9 +322,8 @@ const AdminDashboard = () => {
               </div>
             )}
 
-            {/* Feeds Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Recent Customer Enquiries Feed */}
+
               <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
                 <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                   <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -377,7 +372,6 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              {/* Recent Service Requests Feed */}
               <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
                 <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
                   <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">

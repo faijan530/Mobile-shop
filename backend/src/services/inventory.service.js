@@ -284,7 +284,6 @@ const getLowStockReport = async (query = {}) => {
       pagination: { page, limit, total },
     };
   } catch (err) {
-    // Fallback if raw query fails
     const allParts = await prisma.part.findMany({
       orderBy: { quantity: 'asc' },
       include: { category: true },
@@ -326,8 +325,8 @@ const getInventorySummary = async () => {
   let lowStockCount = 0;
   try {
     const res = await prisma.$queryRaw`
-      SELECT COUNT(*)::int as count 
-      FROM parts 
+      SELECT COUNT(*)::int as count
+      FROM parts
       WHERE quantity > 0 AND quantity <= "minimumStock"
     `;
     lowStockCount = res[0]?.count || 0;

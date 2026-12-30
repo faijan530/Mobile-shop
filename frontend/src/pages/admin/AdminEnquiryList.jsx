@@ -26,7 +26,6 @@ const AdminEnquiryList = () => {
   const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Synchronize statusFilter with URL searchParams if URL changes
   useEffect(() => {
     const urlStatus = searchParams.get('status') || '';
     if (urlStatus !== statusFilter) {
@@ -35,13 +34,11 @@ const AdminEnquiryList = () => {
     }
   }, [searchParams]);
 
-  // Modals state
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isRespondModalOpen, setIsRespondModalOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
 
-  // React Query: Admin Enquiries list
   const adminEnqQueryParams = {
     page: currentPage,
     limit: 10,
@@ -110,7 +107,6 @@ const AdminEnquiryList = () => {
     <AdminLayout>
       <Breadcrumb />
 
-      {/* Header Banner */}
       <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl mb-6 relative overflow-hidden border border-slate-800 shadow-sm">
         <div className="absolute -right-10 -top-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -126,7 +122,6 @@ const AdminEnquiryList = () => {
         </div>
       </div>
 
-      {/* Control Bar: Search & Status Filters */}
       <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs mb-6 space-y-3">
         <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="relative flex-1 w-full">
@@ -147,7 +142,6 @@ const AdminEnquiryList = () => {
           </button>
         </form>
 
-        {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
           <div className="flex items-center gap-2 overflow-x-auto">
             <span className="text-xs font-semibold text-slate-500 mr-1">Status:</span>
@@ -183,7 +177,6 @@ const AdminEnquiryList = () => {
         </div>
       </div>
 
-      {/* Main Content */}
       {isLoading ? (
         <div className="py-20">
           <Loader text="Loading customer enquiries..." />
@@ -201,7 +194,7 @@ const AdminEnquiryList = () => {
         />
       ) : (
         <div className="space-y-6">
-          {/* Desktop Table View */}
+
           <div className="hidden md:block bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
@@ -279,7 +272,6 @@ const AdminEnquiryList = () => {
             </table>
           </div>
 
-          {/* Mobile Responsive Cards */}
           <div className="md:hidden space-y-4">
             {enquiries.map((enq) => (
               <div key={enq.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
@@ -321,7 +313,6 @@ const AdminEnquiryList = () => {
             ))}
           </div>
 
-          {/* Pagination */}
           {pagination.totalPages > 1 && (
             <div className="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs">
               <Pagination
@@ -336,7 +327,6 @@ const AdminEnquiryList = () => {
         </div>
       )}
 
-      {/* Admin Enquiry Details Modal */}
       {selectedEnquiry && (
         <Modal
           isOpen={isDetailsModalOpen}
@@ -345,7 +335,7 @@ const AdminEnquiryList = () => {
           size="lg"
         >
           <div className="space-y-5">
-            {/* Customer Information Card */}
+
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs">
               <h4 className="font-bold text-slate-900 flex items-center gap-1.5 uppercase tracking-wider text-[11px]">
                 <User className="w-3.5 h-3.5 text-blue-600" /> Customer Information
@@ -357,7 +347,6 @@ const AdminEnquiryList = () => {
               </div>
             </div>
 
-            {/* Target Product if attached */}
             {selectedEnquiry.mobile && (
               <div className="p-3.5 bg-blue-50/60 border border-blue-100 rounded-xl flex items-center gap-3">
                 <Smartphone className="w-5 h-5 text-blue-600 shrink-0" />
@@ -378,7 +367,6 @@ const AdminEnquiryList = () => {
               </div>
             )}
 
-            {/* Subject & Message */}
             <div className="space-y-1">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Subject & Message</h4>
@@ -390,7 +378,6 @@ const AdminEnquiryList = () => {
               </div>
             </div>
 
-            {/* Official Response */}
             <div className="space-y-2 pt-2 border-t border-slate-100">
               <h4 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                 <MessageSquare className="w-4 h-4 text-blue-600" />
@@ -415,7 +402,6 @@ const AdminEnquiryList = () => {
               )}
             </div>
 
-            {/* Actions */}
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
               <Button
                 variant="outline"
@@ -439,7 +425,6 @@ const AdminEnquiryList = () => {
         </Modal>
       )}
 
-      {/* Admin Respond Modal */}
       <AdminRespondModal
         isOpen={isRespondModalOpen}
         onClose={() => setIsRespondModalOpen(false)}
@@ -447,7 +432,6 @@ const AdminEnquiryList = () => {
         onSuccess={handleUpdatedEnquiry}
       />
 
-      {/* Admin Status Modal */}
       <AdminStatusModal
         isOpen={isStatusModalOpen}
         onClose={() => setIsStatusModalOpen(false)}

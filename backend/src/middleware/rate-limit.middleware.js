@@ -1,15 +1,6 @@
 const { HTTP_STATUS, ERROR_CODES } = require('../utils/constants');
 const { sendError } = require('../utils/response');
 
-/**
- * Lightweight, in-memory rate limiting middleware.
- * Zero external dependencies.
- *
- * @param {Object} options
- * @param {number} options.windowMs - Time window in milliseconds (default: 15 minutes)
- * @param {number} options.max - Max requests per IP in the window (default: 10)
- * @param {string} options.message - Error message when rate limit is exceeded
- */
 const createRateLimiter = (options = {}) => {
   const windowMs = options.windowMs || 15 * 60 * 1000;
   const max = options.max || 10;
@@ -17,7 +8,6 @@ const createRateLimiter = (options = {}) => {
 
   const hits = new Map();
 
-  // Periodic cleanup every 5 minutes to prevent memory leak
   setInterval(() => {
     const now = Date.now();
     for (const [ip, record] of hits.entries()) {

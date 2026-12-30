@@ -13,7 +13,6 @@ const BrandManagerModal = ({ isOpen, onClose, onBrandsUpdated, onUpdated }) => {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Form State
   const [editingBrandId, setEditingBrandId] = useState(null);
   const [name, setName] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
@@ -98,7 +97,7 @@ const BrandManagerModal = ({ isOpen, onClose, onBrandsUpdated, onUpdated }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Brand Management" size="lg">
       <div className="space-y-6">
-        {/* Brand Create/Edit Form */}
+
         <form onSubmit={handleSubmit} className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
             <Tag className="w-4 h-4 text-blue-600" />
@@ -151,7 +150,6 @@ const BrandManagerModal = ({ isOpen, onClose, onBrandsUpdated, onUpdated }) => {
           </div>
         </form>
 
-        {/* Brands List */}
         <div className="space-y-2">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
             Existing Brands ({brands.length})

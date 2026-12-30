@@ -60,38 +60,34 @@ const ForgotPassword = () => {
   return (
     <CustomerLayout>
       <div className="w-full max-w-5xl mx-auto py-6 sm:py-8 lg:py-10 px-2 sm:px-4">
-        {/* Main Card */}
+
         <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/60 overflow-hidden">
           <div className="flex flex-col lg:flex-row min-h-[440px]">
 
-            {/* ====== LEFT PANEL ====== */}
             <div
               className="relative lg:w-[45%] flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-hidden"
               style={{
                 background: 'linear-gradient(135deg, #0a2463 0%, #1e3a8a 35%, #1d4ed8 70%, #3b82f6 100%)',
               }}
             >
-              {/* Decorative circles */}
+
               <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #60a5fa, transparent)' }} />
               <div className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full opacity-8" style={{ background: 'radial-gradient(circle, #93c5fd, transparent)' }} />
 
               <div className="relative z-10">
-                {/* Badge */}
+
                 <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm text-white text-xs font-semibold rounded-full border border-white/20 mb-5">
                   🔐 Account Recovery
                 </span>
 
-                {/* Heading */}
                 <h1 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-white leading-tight tracking-tight mb-3">
                   Reset Your<br />Password
                 </h1>
 
-                {/* Subtitle */}
                 <p className="text-blue-200 text-sm leading-relaxed mb-6 max-w-xs">
                   Don't worry, it happens to the best of us. We'll help you get back into your account.
                 </p>
 
-                {/* Feature items */}
                 <div className="space-y-3">
                   {[
                     { icon: Mail, text: 'Enter your registered email or mobile' },
@@ -109,14 +105,13 @@ const ForgotPassword = () => {
                 </div>
               </div>
 
-              {/* Lock illustration */}
               <div className="relative z-10 mt-8 flex justify-center lg:justify-start">
                 <svg width="100" height="120" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-2xl opacity-80">
-                  {/* Lock body */}
+
                   <rect x="15" y="50" width="70" height="55" rx="12" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5"/>
-                  {/* Lock shackle */}
+
                   <path d="M30 50V35C30 21.193 41.193 10 55 10V10C68.807 10 80 21.193 80 35V50" stroke="rgba(255,255,255,0.3)" strokeWidth="4" strokeLinecap="round" fill="none"/>
-                  {/* Keyhole */}
+
                   <circle cx="50" cy="72" r="8" fill="rgba(255,255,255,0.2)"/>
                   <rect x="47" y="78" width="6" height="12" rx="3" fill="rgba(255,255,255,0.2)"/>
                 </svg>
@@ -128,7 +123,6 @@ const ForgotPassword = () => {
               </div>
             </div>
 
-            {/* ====== RIGHT PANEL — Form ====== */}
             <div className="flex-1 flex flex-col justify-center p-6 sm:p-8 lg:p-10 xl:p-12">
               {submitted ? (
                 <div className="text-center space-y-5">
@@ -149,7 +143,7 @@ const ForgotPassword = () => {
                 </div>
               ) : (
                 <>
-                  {/* Heading */}
+
                   <div className="mb-6">
                     <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                       Forgot Password
@@ -159,7 +153,6 @@ const ForgotPassword = () => {
                     </p>
                   </div>
 
-                  {/* Error message */}
                   {errorMsg && (
                     <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200/80 text-rose-700 text-xs font-medium rounded-xl flex items-start gap-2">
                       <svg className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -170,7 +163,7 @@ const ForgotPassword = () => {
                   )}
 
                   <form onSubmit={handleSubmit} className="space-y-5">
-                    {/* Email or Mobile */}
+
                     <div>
                       <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                         Email or Mobile Number <span className="text-red-500">*</span>
@@ -191,7 +184,6 @@ const ForgotPassword = () => {
                       </div>
                     </div>
 
-                    {/* Submit Button */}
                     <button
                       type="submit"
                       disabled={loading}
@@ -212,7 +204,6 @@ const ForgotPassword = () => {
                       )}
                     </button>
 
-                    {/* Back to sign in */}
                     <div className="pt-1 text-center">
                       <Link
                         to="/login"
@@ -228,7 +219,6 @@ const ForgotPassword = () => {
           </div>
         </div>
 
-        {/* ====== TRUST BADGES ====== */}
         <div className="mt-6 sm:mt-8">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 lg:gap-14">
             {trustBadges.map((badge, idx) => (

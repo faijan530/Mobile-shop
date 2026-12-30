@@ -6,10 +6,6 @@ const AppError = require('../middleware/error.middleware').AppError;
 const { HTTP_STATUS, ERROR_CODES } = require('../utils/constants');
 const socketService = require('./socket.service');
 
-/**
- * Add a new image to a mobile listing (Super Admin only).
- * Supports standard image URLs as well as Base64 data URLs (which are saved locally to disk under /uploads/mobiles/).
- */
 const addImage = async (mobileId, { imageUrl, isPrimary = false, sortOrder = 0 }) => {
   const mobile = await prisma.mobile.findUnique({ where: { id: mobileId } });
   if (!mobile) {
@@ -24,12 +20,10 @@ const addImage = async (mobileId, { imageUrl, isPrimary = false, sortOrder = 0 }
 
   const existingImagesCount = await prisma.mobileImage.count({ where: { mobileId } });
 
-  // If this is the first image, force it to be primary
   const shouldBePrimary = existingImagesCount === 0 ? true : Boolean(isPrimary);
 
   let newImage;
   if (shouldBePrimary) {
-    // Transactionally reset all existing primary flags and create new primary image
     newImage = await prisma.$transaction(async (tx) => {
       await tx.mobileImage.updateMany({
         where: { mobileId },
@@ -63,9 +57,6 @@ const addImage = async (mobileId, { imageUrl, isPrimary = false, sortOrder = 0 }
   return newImage;
 };
 
-/**
- * Set an image as primary for a mobile (Super Admin only).
- */
 const setPrimaryImage = async (mobileId, imageId) => {
   const image = await prisma.mobileImage.findUnique({ where: { id: imageId } });
 
@@ -74,13 +65,11 @@ const setPrimaryImage = async (mobileId, imageId) => {
   }
 
   const updatedImage = await prisma.$transaction(async (tx) => {
-    // Reset primary flag for all images belonging to this mobile
     await tx.mobileImage.updateMany({
       where: { mobileId },
       data: { isPrimary: false },
     });
 
-    // Set target image as primary
     return tx.mobileImage.update({
       where: { id: imageId },
       data: { isPrimary: true },
@@ -97,9 +86,6 @@ const setPrimaryImage = async (mobileId, imageId) => {
 
 const { deleteFromCloudinary } = require('./cloudinary.service');
 
-/**
- * Replace an existing mobile image with a new image URL (Super Admin only).
- */
 const replaceImage = async (mobileId, imageId, newImageUrl) => {
   const image = await prisma.mobileImage.findUnique({ where: { id: imageId } });
 
@@ -114,7 +100,6 @@ const replaceImage = async (mobileId, imageId, newImageUrl) => {
     data: { imageUrl: newImageUrl },
   });
 
-  // Clean up old asset after successful DB update
   if (oldUrl && oldUrl !== newImageUrl) {
     if (oldUrl.includes('cloudinary.com')) {
       await deleteFromCloudinary(oldUrl).catch((err) => console.error('⚠️ [IMAGE CLEANUP ERROR]:', err?.message || err));
@@ -134,12 +119,6 @@ const replaceImage = async (mobileId, imageId, newImageUrl) => {
   return updatedImage;
 };
 
-/**
- * Delete a mobile image (Super Admin only).
- * ENFORCES AUTOMATIC PRIMARY IMAGE PROMOTION RULE:
- * If the deleted image was primary and other images remain, automatically promote the image
- * with lowest sortOrder / oldest createdAt to primary.
- */
 const deleteImage = async (mobileId, imageId) => {
   const image = await prisma.mobileImage.findUnique({ where: { id: imageId } });
 
@@ -150,10 +129,8 @@ const deleteImage = async (mobileId, imageId) => {
   const wasPrimary = image.isPrimary;
 
   await prisma.$transaction(async (tx) => {
-    // Delete target image
     await tx.mobileImage.delete({ where: { id: imageId } });
 
-    // If deleted image was primary, check for remaining images to promote
     if (wasPrimary) {
       const remainingImage = await tx.mobileImage.findFirst({
         where: { mobileId },
@@ -169,7 +146,6 @@ const deleteImage = async (mobileId, imageId) => {
     }
   });
 
-  // Clean up Cloudinary or local file asset
   if (image.imageUrl) {
     if (image.imageUrl.includes('cloudinary.com')) {
       await deleteFromCloudinary(image.imageUrl).catch((err) => console.error('⚠️ [IMAGE CLEANUP ERROR]:', err?.message || err));
@@ -180,7 +156,6 @@ const deleteImage = async (mobileId, imageId) => {
           fs.unlinkSync(localPath);
         }
       } catch (e) {
-        // Ignore file cleanup errors
       }
     }
   }
@@ -193,9 +168,6 @@ const deleteImage = async (mobileId, imageId) => {
   return { message: 'Image deleted successfully' };
 };
 
-/**
- * Get all images for a mobile model.
- */
 const getMobileImages = async (mobileId) => {
   const images = await prisma.mobileImage.findMany({
     where: { mobileId },

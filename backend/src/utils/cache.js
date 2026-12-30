@@ -1,14 +1,9 @@
-/**
- * Simple, bounded, in-memory TTL cache utility.
- * Zero external dependencies.
- */
 class MemoryCache {
   constructor(defaultTtlSeconds = 300, maxKeys = 100) {
     this.cache = new Map();
     this.defaultTtl = defaultTtlSeconds * 1000;
     this.maxKeys = maxKeys;
 
-    // Periodic cleanup of expired entries every 60 seconds
     setInterval(() => this.cleanup(), 60000).unref();
   }
 
@@ -26,7 +21,6 @@ class MemoryCache {
 
   set(key, value, ttlSeconds = null) {
     if (this.cache.size >= this.maxKeys) {
-      // Evict oldest entry if max capacity reached
       const firstKey = this.cache.keys().next().value;
       if (firstKey) this.cache.delete(firstKey);
     }
@@ -56,8 +50,8 @@ class MemoryCache {
   }
 }
 
-const brandCache = new MemoryCache(300, 50); // 5 min TTL
-const categoryCache = new MemoryCache(300, 50); // 5 min TTL
+const brandCache = new MemoryCache(300, 50);
+const categoryCache = new MemoryCache(300, 50);
 
 module.exports = {
   MemoryCache,

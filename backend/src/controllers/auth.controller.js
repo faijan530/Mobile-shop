@@ -3,10 +3,6 @@ const { sendSuccess } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 const { prisma } = require('../config/database');
 
-/**
- * Customer Registration Controller
- * Endpoint: POST /api/v1/auth/register
- */
 const register = async (req, res, next) => {
   try {
     const result = await authService.registerCustomer(req.body);
@@ -16,10 +12,6 @@ const register = async (req, res, next) => {
   }
 };
 
-/**
- * User Login Controller (Customer / Super Admin)
- * Endpoint: POST /api/v1/auth/login
- */
 const login = async (req, res, next) => {
   try {
     const result = await authService.loginUser(req.body);
@@ -29,10 +21,6 @@ const login = async (req, res, next) => {
   }
 };
 
-/**
- * Get Authenticated Profile Controller
- * Endpoint: GET /api/v1/auth/me
- */
 const getProfile = async (req, res, next) => {
   try {
     const user = await prisma.user.findUnique({

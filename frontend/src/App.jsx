@@ -14,7 +14,6 @@ function App() {
   const [isAppReady, setIsAppReady] = useState(false);
 
   useEffect(() => {
-    // Application readiness signal: React component tree mount complete
     setIsAppReady(true);
   }, []);
 

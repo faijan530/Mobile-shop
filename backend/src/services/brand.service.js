@@ -5,9 +5,6 @@ const AppError = require('../middleware/error.middleware').AppError;
 const { HTTP_STATUS, ERROR_CODES, ROLES } = require('../utils/constants');
 const { brandCache } = require('../utils/cache');
 
-/**
- * Create a new brand (Super Admin only).
- */
 const createBrand = async ({ name, logoUrl }) => {
   const existingBrand = await prisma.brand.findFirst({
     where: { name: { equals: name, mode: 'insensitive' } },
@@ -36,11 +33,6 @@ const createBrand = async ({ name, logoUrl }) => {
   return brand;
 };
 
-/**
- * Get paginated list of brands.
- * CUSTOMER: Returns ACTIVE brands only.
- * SUPER_ADMIN: Can filter by status and view all.
- */
 const getBrands = async (query = {}, userRole = ROLES.CUSTOMER) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
   const search = query.search?.trim();
@@ -53,14 +45,12 @@ const getBrands = async (query = {}, userRole = ROLES.CUSTOMER) => {
 
   const where = {};
 
-  // Role visibility restriction
   if (userRole !== ROLES.SUPER_ADMIN) {
     where.status = 'ACTIVE';
   } else if (query.status) {
     where.status = query.status;
   }
 
-  // Search filter
   if (search) {
     where.name = { contains: search, mode: 'insensitive' };
   }
@@ -93,9 +83,6 @@ const getBrands = async (query = {}, userRole = ROLES.CUSTOMER) => {
   return result;
 };
 
-/**
- * Get brand details by ID.
- */
 const getBrandById = async (id, userRole = ROLES.CUSTOMER) => {
   const brand = await prisma.brand.findUnique({
     where: { id },
@@ -117,9 +104,6 @@ const getBrandById = async (id, userRole = ROLES.CUSTOMER) => {
   return brand;
 };
 
-/**
- * Update brand details (Super Admin only).
- */
 const updateBrand = async (id, { name, logoUrl }) => {
   const brand = await prisma.brand.findUnique({ where: { id } });
 
@@ -165,9 +149,6 @@ const updateBrand = async (id, { name, logoUrl }) => {
   return updatedBrand;
 };
 
-/**
- * Update brand status (Super Admin only).
- */
 const updateBrandStatus = async (id, status) => {
   const brand = await prisma.brand.findUnique({ where: { id } });
 

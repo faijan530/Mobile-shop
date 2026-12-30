@@ -4,17 +4,18 @@ import Modal from '../common/Modal';
 import Button from '../common/Button';
 import Input from '../common/Input';
 import enquiryService from '../../services/enquiry.service';
+import { useAuth } from '../../context/AuthContext';
 import { MessageSquare, Smartphone, Wrench, CheckCircle2, AlertCircle } from 'lucide-react';
 
 const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initialSubject = '', initialMessage = '', onSuccess }) => {
   const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [createdEnquiry, setCreatedEnquiry] = useState(null);
 
-  // Auto-fill default subject when mobile or part is provided
   useEffect(() => {
     if (isOpen) {
       setError('');
@@ -34,6 +35,10 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!isAuthenticated) {
+      setError('Please login to submit an enquiry.');
+      return;
+    }
     if (!subject.trim() || subject.trim().length < 3) {
       setError('Subject must be at least 3 characters long.');
       return;
@@ -85,7 +90,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title={title} size="md">
       {createdEnquiry ? (
-        /* Success State */
         <div className="text-center py-4 space-y-4 animate-fade-in">
           <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto border border-emerald-200 shadow-xs">
             <CheckCircle2 className="w-7 h-7" />
@@ -125,7 +129,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
           </div>
         </div>
       ) : (
-        /* Creation Form */
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (
             <div className="p-3.5 bg-rose-50 border border-rose-200/80 rounded-2xl flex items-center gap-2 text-xs text-rose-700">
@@ -134,7 +137,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
             </div>
           )}
 
-          {/* Product Summary Card if attached */}
           {mobile && (
             <div className="p-4 bg-blue-50/60 border border-blue-100 rounded-2xl flex items-center gap-3">
               <div className="p-2.5 bg-blue-600 text-white rounded-xl shadow-xs">
@@ -159,7 +161,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
             </div>
           )}
 
-          {/* Subject Field */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Subject <span className="text-rose-500">*</span>
@@ -175,7 +176,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
             />
           </div>
 
-          {/* Message Field */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Enquiry Message <span className="text-rose-500">*</span>
@@ -195,7 +195,6 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
             </div>
           </div>
 
-          {/* Submit Actions */}
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <Button
               type="button"
@@ -212,6 +211,7 @@ const CreateEnquiryModal = ({ isOpen, onClose, mobile = null, part = null, initi
               variant="primary"
               size="sm"
               className="bg-blue-600 hover:bg-blue-700 rounded-xl font-bold"
+              disabled={!isAuthenticated}
               isLoading={isSubmitting}
             >
               Submit Enquiry

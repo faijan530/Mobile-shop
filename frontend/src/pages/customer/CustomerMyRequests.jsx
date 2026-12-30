@@ -41,13 +41,11 @@ const CustomerMyRequests = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Selected request for details modal
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [actionError, setActionError] = useState('');
   const [cancelSuccessMsg, setCancelSuccessMsg] = useState('');
 
-  // Cancellation Modal state
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const [requestToCancel, setRequestToCancel] = useState(null);
   const [cancellationReasonInput, setCancellationReasonInput] = useState('');
@@ -77,17 +75,14 @@ const CustomerMyRequests = () => {
 
   const { socket } = useSocket();
 
-  // Listen for Admin -> Customer realtime request events
   useEffect(() => {
     if (!socket) return;
 
     const handleRequestSync = (payload) => {
       if (!payload?.requestId) return;
 
-      // Update background list preserving current page & filter
       fetchRequests(currentPage, statusFilter);
 
-      // If open modal matches affected request, fetch fresh authoritative data
       if (selectedRequest?.id === payload.requestId) {
         requestService
           .getRequestById(payload.requestId)
@@ -139,7 +134,6 @@ const CustomerMyRequests = () => {
       const res = await requestService.cancelRequest(requestToCancel.id, payload);
       const updated = res.data?.request || res.data;
 
-      // Update state locally
       setRequests((prev) => prev.map((r) => (r.id === requestToCancel.id ? updated : r)));
       if (selectedRequest?.id === requestToCancel.id) {
         setSelectedRequest(updated);
@@ -192,7 +186,6 @@ const CustomerMyRequests = () => {
     <CustomerLayout>
       <Breadcrumb />
 
-      {/* Header Banner */}
       <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl mb-6 relative overflow-hidden border border-slate-800 shadow-sm">
         <div className="absolute -right-10 -top-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -208,7 +201,6 @@ const CustomerMyRequests = () => {
         </div>
       </div>
 
-      {/* Status Filter Tabs (iOS Segmented Bar) */}
       <div className="bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 mb-6 flex items-center gap-1 overflow-x-auto scrollbar-none">
         {statusTabs.map((tab) => (
           <button
@@ -228,7 +220,6 @@ const CustomerMyRequests = () => {
         ))}
       </div>
 
-      {/* Content Area */}
       {isLoading ? (
         <div className="py-16">
           <Loader text="Loading your service requests..." />
@@ -259,7 +250,7 @@ const CustomerMyRequests = () => {
                   className="bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-sm transition-all p-5 sm:p-6"
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    {/* Left Item Info */}
+
                     <div className="flex items-start gap-4">
                       <div
                         className={`p-3.5 rounded-2xl shrink-0 ${
@@ -295,7 +286,6 @@ const CustomerMyRequests = () => {
                       </div>
                     </div>
 
-                    {/* Right Price & Actions */}
                     <div className="flex items-center justify-between md:flex-col md:items-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
                       <div className="text-left md:text-right">
                         <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">
@@ -344,7 +334,6 @@ const CustomerMyRequests = () => {
             })}
           </div>
 
-          {/* Pagination */}
           {pagination.totalPages > 1 && (
             <div className="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-xs">
               <Pagination
@@ -357,7 +346,6 @@ const CustomerMyRequests = () => {
         </div>
       )}
 
-      {/* REQUEST DETAILS MODAL */}
       {selectedRequest && (
         <Modal
           isOpen={isDetailsModalOpen}
@@ -366,7 +354,7 @@ const CustomerMyRequests = () => {
           size="lg"
         >
           <div className="space-y-5">
-            {/* Header info */}
+
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80">
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
@@ -378,7 +366,6 @@ const CustomerMyRequests = () => {
               <RequestStatusBadge status={selectedRequest.status} cancellationRequested={selectedRequest.cancellationRequested} />
             </div>
 
-            {/* Lifecycle Progress Bar */}
             <RequestTimeline status={selectedRequest.status} />
 
             {actionError && (
@@ -395,7 +382,6 @@ const CustomerMyRequests = () => {
               </div>
             )}
 
-            {/* Requested Item Spec */}
             <div className="p-4 bg-white rounded-2xl border border-slate-200/80 space-y-3">
               <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Requested Item Information</h4>
               <div className="flex items-center gap-3.5">
@@ -437,7 +423,6 @@ const CustomerMyRequests = () => {
               </div>
             </div>
 
-            {/* Cancellation Request Notice if pending admin review */}
             {selectedRequest.status === 'PROCESSING' && selectedRequest.cancellationRequested && (
               <div className="p-4 bg-amber-50/80 border border-amber-200/80 rounded-2xl text-xs space-y-1">
                 <div className="flex items-center gap-2 font-bold text-amber-900">
@@ -460,7 +445,6 @@ const CustomerMyRequests = () => {
               </div>
             )}
 
-            {/* Customer Notes (Original Request Notes - Read Only) */}
             {selectedRequest.notes && (
               <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 space-y-1">
                 <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">My Additional Notes</h4>
@@ -470,7 +454,6 @@ const CustomerMyRequests = () => {
               </div>
             )}
 
-            {/* Modal Actions Footer */}
             <div className="flex items-center justify-between pt-3 border-t border-slate-100">
               {['PENDING', 'CONFIRMED'].includes(selectedRequest.status) ? (
                 <Button
@@ -503,7 +486,6 @@ const CustomerMyRequests = () => {
         </Modal>
       )}
 
-      {/* EDITABLE CANCELLATION REASON MODAL */}
       {isCancelModalOpen && requestToCancel && (
         <Modal
           isOpen={isCancelModalOpen}

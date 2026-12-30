@@ -36,7 +36,6 @@ const AdminPartDetails = () => {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Modals state
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isStockInOpen, setIsStockInOpen] = useState(false);
@@ -124,7 +123,7 @@ const AdminPartDetails = () => {
       )}
 
       <div className="space-y-6">
-        {/* Navigation Breadcrumb */}
+
         <div>
           <button
             onClick={() => navigate('/admin/parts')}
@@ -149,7 +148,7 @@ const AdminPartDetails = () => {
           </div>
         ) : (
           <>
-            {/* Header Details Card */}
+
             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-6">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
                 <div className="flex items-start gap-4">
@@ -174,7 +173,6 @@ const AdminPartDetails = () => {
                   </div>
                 </div>
 
-                {/* Stock Control Actions */}
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
@@ -223,7 +221,6 @@ const AdminPartDetails = () => {
                 </div>
               </div>
 
-              {/* Stock Overview Widgets Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
@@ -247,7 +244,6 @@ const AdminPartDetails = () => {
                 </div>
               </div>
 
-              {/* Description */}
               {part.description && (
                 <div className="space-y-1.5">
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Specifications & Notes</h3>
@@ -258,7 +254,6 @@ const AdminPartDetails = () => {
               )}
             </div>
 
-            {/* In-Page Audit History Section */}
             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">

@@ -13,7 +13,6 @@ const CategoryManagerModal = ({ isOpen, onClose, onCategoryChange }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  // Form Mode State
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [name, setName] = useState('');
@@ -102,7 +101,7 @@ const CategoryManagerModal = ({ isOpen, onClose, onCategoryChange }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Manage Part Categories" maxWidth="max-w-2xl">
       <div className="space-y-6">
-        {/* Form Section */}
+
         <form onSubmit={handleSubmit} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
           <h4 className="text-xs font-bold text-slate-900 flex items-center justify-between">
             <span>{isEditing ? 'Edit Category' : 'Create New Category'}</span>
@@ -149,7 +148,6 @@ const CategoryManagerModal = ({ isOpen, onClose, onCategoryChange }) => {
           </div>
         </form>
 
-        {/* Existing Categories Table */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h4 className="text-xs font-bold text-slate-900">Existing Categories ({categories.length})</h4>

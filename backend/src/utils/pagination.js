@@ -1,7 +1,3 @@
-/**
- * Parse page and limit from request query parameters.
- * Supports both parsePagination(req.query) and parsePagination(page, limit).
- */
 const parsePagination = (queryOrPage = {}, limitParam) => {
   let rawPage;
   let rawLimit;

@@ -32,7 +32,6 @@ const AdminAuditLogs = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Detail Modal State
   const [selectedLog, setSelectedLog] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -96,7 +95,6 @@ const AdminAuditLogs = () => {
           </div>
         </div>
 
-        {/* Filter Bar */}
         <Card>
           <CardBody className="p-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,7 +136,6 @@ const AdminAuditLogs = () => {
           </CardBody>
         </Card>
 
-        {/* Audit Logs Table */}
         {isLoading ? (
           <Loader text="Loading audit records..." />
         ) : error ? (
@@ -220,7 +217,6 @@ const AdminAuditLogs = () => {
           </Card>
         )}
 
-        {/* Audit Record Detail Modal */}
         {selectedLog && (
           <Modal
             isOpen={isModalOpen}

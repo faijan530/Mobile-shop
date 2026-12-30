@@ -5,9 +5,6 @@ const { HTTP_STATUS, ERROR_CODES, ROLES } = require('../utils/constants');
 const notificationService = require('./notification.service');
 const socketService = require('./socket.service');
 
-/**
- * Helper to format ServiceRequest response payload.
- */
 const formatRequest = (request, isSuperAdmin = false) => {
   return {
     id: request.id,
@@ -57,10 +54,6 @@ const formatRequest = (request, isSuperAdmin = false) => {
   };
 };
 
-/**
- * Customer creates a new Service Request.
- * customerId comes strictly from the authenticated JWT.
- */
 const createRequest = async (data, customerId) => {
   const { mobileId, partId, quantity, subject, notes } = data;
 
@@ -70,7 +63,6 @@ const createRequest = async (data, customerId) => {
 
   let priceSnapshot = null;
 
-  // Validate referenced Mobile if provided
   if (mobileId) {
     const mobile = await prisma.mobile.findUnique({ where: { id: mobileId } });
     if (!mobile || mobile.status !== 'ACTIVE') {
@@ -79,7 +71,6 @@ const createRequest = async (data, customerId) => {
     priceSnapshot = mobile.sellingPrice !== null && mobile.sellingPrice !== undefined ? mobile.sellingPrice : mobile.price;
   }
 
-  // Validate referenced Part if provided
   if (partId) {
     const part = await prisma.part.findUnique({ where: { id: partId } });
     if (!part || part.status !== 'ACTIVE') {
@@ -113,7 +104,6 @@ const createRequest = async (data, customerId) => {
     },
   });
 
-  // Trigger Notifications (Failure Isolated)
   const itemName = request.mobile?.name || request.part?.name || 'Service Item';
   notificationService.createNotification({
     userId: customerId,
@@ -145,7 +135,6 @@ const createRequest = async (data, customerId) => {
     }
   }).catch((err) => console.error('⚠️ [ASYNC BACKGROUND ERROR]:', err?.message || err));
 
-  // Emit Realtime Event to Admin Room (Failure Isolated)
   socketService.emitToAdmin('request:created', {
     requestId: request.id,
     customerId: request.customerId,
@@ -155,9 +144,6 @@ const createRequest = async (data, customerId) => {
   return formatRequest(request, false);
 };
 
-/**
- * Customer fetches their own service request list.
- */
 const getCustomerRequests = async (customerId, query = {}) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
 
@@ -193,10 +179,6 @@ const getCustomerRequests = async (customerId, query = {}) => {
   };
 };
 
-/**
- * Get single request details.
- * Customer can ONLY view their own request. Super Admin can view any request.
- */
 const getRequestById = async (requestId, user) => {
   const request = await prisma.serviceRequest.findUnique({
     where: { id: requestId },
@@ -213,7 +195,6 @@ const getRequestById = async (requestId, user) => {
 
   const isSuperAdmin = user.role === ROLES.SUPER_ADMIN;
 
-  // Ownership Check for Customer
   if (!isSuperAdmin && request.customerId !== user.userId) {
     throw new AppError('Request not found', HTTP_STATUS.NOT_FOUND, ERROR_CODES.REQUEST_NOT_FOUND);
   }
@@ -221,11 +202,6 @@ const getRequestById = async (requestId, user) => {
   return formatRequest(request, isSuperAdmin);
 };
 
-/**
- * Customer cancels or requests cancellation for their own request.
- * - PENDING or CONFIRMED: Immediate direct cancellation to CANCELLED.
- * - PROCESSING: Submits a cancellation request (cancellationRequested = true), pending Super Admin review.
- */
 const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
   const request = await prisma.serviceRequest.findUnique({ where: { id: requestId } });
 
@@ -241,7 +217,6 @@ const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
     throw new AppError('Request is already cancelled', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.REQUEST_ALREADY_CANCELLED);
   }
 
-  // Handle PROCESSING status: Record cancellation request
   if (request.status === 'PROCESSING') {
     if (request.cancellationRequested) {
       throw new AppError('Cancellation request has already been submitted and is pending admin review', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.DUPLICATE_DATA);
@@ -260,7 +235,6 @@ const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
       },
     });
 
-    // Trigger System Notification to Super Admin (Failure Isolated)
     const itemName = updated.mobile?.name || updated.part?.name || 'Service Request';
     notificationService.getSuperAdminUserId().then((admin) => {
       if (admin) {
@@ -276,7 +250,6 @@ const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
       }
     }).catch((err) => console.error('⚠️ [ASYNC BACKGROUND ERROR]:', err?.message || err));
 
-    // Emit Realtime Event to Admin Room (Failure Isolated)
     socketService.emitToAdmin('request:cancellation_requested', {
       requestId: updated.id,
       customerId: updated.customerId,
@@ -305,7 +278,6 @@ const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
     },
   });
 
-  // Emit Realtime Event to Admin Room (Failure Isolated)
   socketService.emitToAdmin('request:cancellation_requested', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -316,9 +288,6 @@ const cancelCustomerRequest = async (requestId, customerId, reason = null) => {
   return formatRequest(updated, false);
 };
 
-/**
- * Super Admin lists all requests with search, filtering, sorting, and pagination.
- */
 const getAdminRequests = async (query = {}) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
   const search = query.search?.trim();
@@ -352,7 +321,6 @@ const getAdminRequests = async (query = {}) => {
     ];
   }
 
-  // Sorting
   let orderBy = { createdAt: 'desc' };
   if (query.sort === 'oldest' || query.sortOrder?.toLowerCase() === 'asc') {
     orderBy = { createdAt: 'asc' };
@@ -384,10 +352,6 @@ const getAdminRequests = async (query = {}) => {
   };
 };
 
-/**
- * Super Admin confirms a PENDING request.
- * Transition: PENDING -> CONFIRMED
- */
 const confirmRequest = async (requestId) => {
   const request = await prisma.serviceRequest.findUnique({
     where: { id: requestId },
@@ -406,7 +370,6 @@ const confirmRequest = async (requestId) => {
     );
   }
 
-  // Re-verify availability before confirming
   if (request.mobileId) {
     if (!request.mobile || request.mobile.status !== 'ACTIVE') {
       throw new AppError('Referenced mobile model is no longer active', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.MOBILE_NOT_AVAILABLE);
@@ -453,7 +416,6 @@ const confirmRequest = async (requestId) => {
     newValue: { status: 'CONFIRMED' },
   });
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'request:status_updated', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -464,10 +426,6 @@ const confirmRequest = async (requestId) => {
   return formatRequest(updated, true);
 };
 
-/**
- * Super Admin marks CONFIRMED request as PROCESSING.
- * Transition: CONFIRMED -> PROCESSING
- */
 const processRequest = async (requestId) => {
   const request = await prisma.serviceRequest.findUnique({ where: { id: requestId } });
 
@@ -514,7 +472,6 @@ const processRequest = async (requestId) => {
     newValue: { status: 'PROCESSING' },
   });
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'request:status_updated', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -525,11 +482,6 @@ const processRequest = async (requestId) => {
   return formatRequest(updated, true);
 };
 
-/**
- * Super Admin marks PROCESSING request as COMPLETED.
- * Transition: PROCESSING -> COMPLETED
- * Sets processedBy and processedAt.
- */
 const completeRequest = async (requestId, adminId) => {
   const request = await prisma.serviceRequest.findUnique({ where: { id: requestId } });
 
@@ -582,7 +534,6 @@ const completeRequest = async (requestId, adminId) => {
     newValue: { status: 'COMPLETED', processedBy: adminId },
   });
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'request:status_updated', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -593,9 +544,6 @@ const completeRequest = async (requestId, adminId) => {
   return formatRequest(updated, true);
 };
 
-/**
- * Super Admin cancels an eligible request (PENDING, CONFIRMED, or PROCESSING).
- */
 const adminCancelRequest = async (requestId, reason = null) => {
   const request = await prisma.serviceRequest.findUnique({ where: { id: requestId } });
 
@@ -651,7 +599,6 @@ const adminCancelRequest = async (requestId, reason = null) => {
     newValue: { status: 'CANCELLED', adminNotes: reason },
   });
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'request:status_updated', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -672,9 +619,6 @@ const adminCancelRequest = async (requestId, reason = null) => {
   return formatRequest(updated, true);
 };
 
-/**
- * Super Admin rejects a customer's cancellation request for a PROCESSING item.
- */
 const rejectCancellationRequest = async (requestId, adminNotes = null) => {
   const request = await prisma.serviceRequest.findUnique({ where: { id: requestId } });
 
@@ -704,7 +648,6 @@ const rejectCancellationRequest = async (requestId, adminNotes = null) => {
     },
   });
 
-  // Trigger Notification for Customer (Failure Isolated)
   const itemName = updated.mobile?.name || updated.part?.name || updated.subject || 'Service Request';
   notificationService.createNotification({
     userId: updated.customerId,
@@ -721,7 +664,6 @@ const rejectCancellationRequest = async (requestId, adminNotes = null) => {
     },
   }).catch((err) => console.error('⚠️ [ASYNC BACKGROUND ERROR]:', err?.message || err));
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'cancellation:decision', {
     requestId: updated.id,
     customerId: updated.customerId,
@@ -733,9 +675,6 @@ const rejectCancellationRequest = async (requestId, adminNotes = null) => {
   return formatRequest(updated, true);
 };
 
-/**
- * Generic Admin Status Update function enforcing full lifecycle state machine rules.
- */
 const updateRequestStatus = async (requestId, newStatus, adminNotes = null, adminId = null) => {
   const request = await prisma.serviceRequest.findUnique({
     where: { id: requestId },
@@ -760,7 +699,6 @@ const updateRequestStatus = async (requestId, newStatus, adminNotes = null, admi
     throw new AppError('Cannot modify status of a cancelled request', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.REQUEST_ALREADY_CANCELLED);
   }
 
-  // Strict lifecycle state transition table
   const allowedTransitions = {
     PENDING: ['CONFIRMED', 'CANCELLED'],
     CONFIRMED: ['PROCESSING', 'CANCELLED'],
@@ -776,7 +714,6 @@ const updateRequestStatus = async (requestId, newStatus, adminNotes = null, admi
     );
   }
 
-  // Item re-validation when confirming
   if (newStatus === 'CONFIRMED') {
     if (request.mobileId && (!request.mobile || request.mobile.status !== 'ACTIVE')) {
       throw new AppError('Referenced mobile model is no longer active', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.MOBILE_NOT_AVAILABLE);
@@ -814,7 +751,6 @@ const updateRequestStatus = async (requestId, newStatus, adminNotes = null, admi
     },
   });
 
-  // Emit Realtime Event to Customer Room (Failure Isolated)
   socketService.emitToUser(updated.customerId, 'request:status_updated', {
     requestId: updated.id,
     customerId: updated.customerId,

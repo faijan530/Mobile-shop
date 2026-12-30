@@ -17,7 +17,6 @@ const apiClient = axios.create({
   timeout: 15000,
 });
 
-// Request Interceptor: Inject JWT Bearer token if present
 apiClient.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
@@ -29,7 +28,6 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Extract standard API payload & handle status normalization
 apiClient.interceptors.response.use(
   (response) => response.data,
   (error) => {
@@ -42,11 +40,9 @@ apiClient.interceptors.response.use(
     if (isNetworkError) {
       safeMessage = 'Unable to connect to Armaan Mobile Service Centre server. Please check your network connection.';
     } else if (status === 401) {
-      // Clear token & user state on 401 unauthorized
       localStorage.removeItem(STORAGE_KEYS.TOKEN);
       localStorage.removeItem(STORAGE_KEYS.USER);
 
-      // Trigger session expired event if not an explicit login endpoint request
       const isLoginRequest = error.config?.url?.includes('/auth/login');
       if (!isLoginRequest && typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('mobileadda:session-expired'));

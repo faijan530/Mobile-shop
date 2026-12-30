@@ -44,7 +44,7 @@ const CustomerPartDetails = () => {
 
   return (
     <CustomerLayout>
-      {/* Navigation Breadcrumb Bar */}
+
       <div className="mb-6">
         <button
           onClick={() => navigate('/parts')}
@@ -65,16 +65,15 @@ const CustomerPartDetails = () => {
         <ErrorState message="Part details not found" onRetry={fetchPartDetails} />
       ) : (
         <>
-          {/* Modal */}
+
           <CreateEnquiryModal
             isOpen={isEnquiryModalOpen}
             onClose={() => setIsEnquiryModalOpen(false)}
             part={part}
           />
 
-          {/* Main Part Detail Card */}
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            {/* Media Section */}
+
             <div className="lg:col-span-5 bg-slate-50/80 p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200/80 relative">
               {part.imageUrl ? (
                 <img
@@ -91,7 +90,6 @@ const CustomerPartDetails = () => {
                 </div>
               )}
 
-              {/* Category Floating Pill */}
               {part.category?.name && (
                 <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-md text-slate-800 text-xs font-semibold px-3 py-1 rounded-full border border-slate-200 shadow-xs">
                   {part.category.name}
@@ -99,10 +97,9 @@ const CustomerPartDetails = () => {
               )}
             </div>
 
-            {/* Specification Details Section */}
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                {/* Part Number & Status Header */}
+
                 <div className="flex items-center justify-between gap-4">
                   <span className="inline-flex items-center px-3 py-1 bg-slate-100/80 border border-slate-200/80 text-slate-600 font-mono text-xs font-bold rounded-lg uppercase tracking-wider">
                     PN: {part.partNumber || 'N/A'}
@@ -110,12 +107,10 @@ const CustomerPartDetails = () => {
                   <PartStatusBadge status={part.stockStatus} />
                 </div>
 
-                {/* Title */}
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                   {part.name}
                 </h1>
 
-                {/* Pricing Box */}
                 <div className="p-4 bg-slate-50/80 border border-slate-200/80 rounded-2xl flex items-center justify-between">
                   <div>
                     <span className="text-[11px] font-medium text-slate-400 block uppercase tracking-wider">
@@ -137,7 +132,6 @@ const CustomerPartDetails = () => {
                   </div>
                 </div>
 
-                {/* Specs & Description */}
                 <div className="space-y-2 pt-2">
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                     Description & Compatibility
@@ -147,7 +141,6 @@ const CustomerPartDetails = () => {
                   </p>
                 </div>
 
-                {/* Trust Assurances */}
                 <div className="grid grid-cols-2 gap-3 pt-2">
                   <div className="p-3 bg-slate-50/80 border border-slate-200/80 rounded-xl flex items-center gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
@@ -160,7 +153,6 @@ const CustomerPartDetails = () => {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="pt-6 border-t border-slate-100 space-y-3">
                 <Button
                   variant="primary"
@@ -185,7 +177,6 @@ const CustomerPartDetails = () => {
             </div>
           </div>
 
-          {/* Request Entry Point Modal */}
           <CreateRequestModal
             isOpen={isRequestModalOpen}
             onClose={() => setIsRequestModalOpen(false)}

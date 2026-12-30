@@ -8,12 +8,12 @@ const SpecialOffersBanner = () => {
   return (
     <ScrollReveal>
       <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-xl p-5 sm:p-7 border border-blue-400/30">
-        {/* Subtle background ambient sparkles & glow */}
+
         <div className="absolute top-0 right-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-sky-400/20 rounded-full blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Left: Percentage Icon + Title */}
+
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0 shadow-inner">
               <Percent className="w-7 h-7 text-sky-200 stroke-[2.5]" />
@@ -28,7 +28,6 @@ const SpecialOffersBanner = () => {
             </div>
           </div>
 
-          {/* Center: Highlight Features */}
           <div className="hidden lg:flex items-center gap-6 text-xs sm:text-sm font-semibold text-blue-100">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-sky-300" />
@@ -46,7 +45,6 @@ const SpecialOffersBanner = () => {
             </span>
           </div>
 
-          {/* Right: CTA Button & 3D Gift Box Visual */}
           <div className="flex items-center gap-5 shrink-0">
             <Link
               to="/mobiles"
@@ -56,7 +54,6 @@ const SpecialOffersBanner = () => {
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
 
-            {/* 3D Gift Box */}
             <div className="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-2xl overflow-hidden shadow-lg border border-white/30 anim-float hidden sm:block">
               <img
                 src={giftBoxImg}

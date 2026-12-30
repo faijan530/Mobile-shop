@@ -1,6 +1,3 @@
-/**
- * Enquiry Response Email Template
- */
 const getEnquiryResponseTemplate = ({ userName, enquirySubject, adminResponse }) => {
   const subject = `Mobile-Adda — Response to Enquiry: "${enquirySubject}"`;
   const html = `

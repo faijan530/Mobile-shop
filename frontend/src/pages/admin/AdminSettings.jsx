@@ -16,7 +16,6 @@ const AdminSettings = () => {
       <div className="space-y-6">
         <Breadcrumb items={[{ label: 'Admin', path: '/admin' }, { label: 'Settings & Account' }]} />
 
-        {/* Page Header */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
@@ -28,7 +27,6 @@ const AdminSettings = () => {
             </div>
           </div>
 
-          {/* Quick Action Navigation Buttons */}
           <div className="flex items-center gap-2">
             <Link to="/admin/profile">
               <Button variant="outline" size="sm" className="flex items-center gap-1.5">
@@ -43,7 +41,6 @@ const AdminSettings = () => {
           </div>
         </div>
 
-        {/* Settings Navigation Tabs */}
         <div className="flex border-b border-slate-200 bg-white px-4 pt-2 rounded-t-xl">
           <button
             onClick={() => setActiveTab('profile')}
@@ -67,7 +64,6 @@ const AdminSettings = () => {
           </button>
         </div>
 
-        {/* Tab Content */}
         <div className="bg-slate-50 p-4 sm:p-6 rounded-b-2xl border border-t-0 border-slate-200/80 shadow-xs">
           {activeTab === 'profile' ? (
             <Profile embedded />

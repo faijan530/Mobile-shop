@@ -54,7 +54,6 @@ const AdminRespondModal = ({ isOpen, onClose, enquiry = null, onSuccess }) => {
           </div>
         )}
 
-        {/* Customer Question Reference */}
         <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs">
           <div className="flex items-center justify-between text-slate-500">
             <span className="font-semibold text-slate-700">Customer Question:</span>
@@ -66,7 +65,6 @@ const AdminRespondModal = ({ isOpen, onClose, enquiry = null, onSuccess }) => {
           </p>
         </div>
 
-        {/* Admin Response Text Area */}
         <div>
           <label className="block text-xs font-semibold text-slate-700 mb-1">
             Admin Response Message <span className="text-rose-500">*</span>
@@ -85,7 +83,6 @@ const AdminRespondModal = ({ isOpen, onClose, enquiry = null, onSuccess }) => {
           </div>
         </div>
 
-        {/* Actions */}
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
           <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={isSubmitting}>
             Cancel

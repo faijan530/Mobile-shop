@@ -52,7 +52,7 @@ const InventoryDashboard = () => {
   return (
     <AdminLayout title="Inventory Dashboard">
       <div className="space-y-8">
-        {/* Header Title Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
           <div>
             <div className="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider mb-1">
@@ -92,9 +92,9 @@ const InventoryDashboard = () => {
           </div>
         ) : (
           <>
-            {/* Metric Overview Cards Grid */}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {/* Total Parts */}
+
               <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -108,7 +108,6 @@ const InventoryDashboard = () => {
                 </div>
               </div>
 
-              {/* In Stock */}
               <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
@@ -122,7 +121,6 @@ const InventoryDashboard = () => {
                 </div>
               </div>
 
-              {/* Low Stock Alert */}
               <Link
                 to="/admin/inventory/low-stock"
                 className="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm hover:shadow-md transition-all flex items-center justify-between group"
@@ -141,7 +139,6 @@ const InventoryDashboard = () => {
                 </div>
               </Link>
 
-              {/* Out of Stock */}
               <div className="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex items-center justify-between">
                 <div>
                   <span className="text-[11px] font-semibold text-rose-700 uppercase tracking-wider">
@@ -156,9 +153,8 @@ const InventoryDashboard = () => {
               </div>
             </div>
 
-            {/* Tables Section Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Low Stock Overview Table */}
+
               <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">
@@ -215,7 +211,6 @@ const InventoryDashboard = () => {
                 )}
               </div>
 
-              {/* Out of Stock Overview Table */}
               <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div className="flex items-center gap-2">

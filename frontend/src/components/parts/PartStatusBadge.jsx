@@ -21,7 +21,6 @@ const PartStatusBadge = ({ status, type = 'stock' }) => {
     );
   }
 
-  // Stock Status Badges
   const config = {
     IN_STOCK: {
       label: 'In Stock',

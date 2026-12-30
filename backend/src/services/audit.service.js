@@ -1,8 +1,5 @@
 const { prisma } = require('../config/database');
 
-/**
- * Sanitizes object data before writing to audit logs to ensure sensitive details are never logged.
- */
 const sanitizeAuditData = (data) => {
   if (!data || typeof data !== 'object') return data;
 
@@ -26,20 +23,6 @@ const sanitizeAuditData = (data) => {
   return sanitized;
 };
 
-/**
- * Creates an audit log entry in the database.
- * Fails gracefully without throwing to protect primary application business flows.
- *
- * @param {Object} params
- * @param {string} [params.userId] - ID of user performing the action
- * @param {string} params.action - Descriptive action tag (e.g., MOBILE_CREATE)
- * @param {string} [params.entityType] - Target entity type (e.g., Mobile, ServiceRequest)
- * @param {string} [params.entityId] - ID of affected entity
- * @param {Object} [params.oldValue] - State before change
- * @param {Object} [params.newValue] - State after change
- * @param {string} [params.ipAddress] - Request IP address
- * @param {string} [params.userAgent] - Request User-Agent header
- */
 const createAuditLog = async ({
   userId = null,
   action,
@@ -72,9 +55,6 @@ const createAuditLog = async ({
   }
 };
 
-/**
- * Fetch audit logs with pagination and filters (for Super Admin auditing).
- */
 const getAuditLogs = async (query = {}) => {
   const { page = 1, limit = 20, userId, action, entityType } = query;
   const pageNum = parseInt(page, 10) || 1;

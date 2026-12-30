@@ -36,7 +36,6 @@ const AdminStatusModal = ({ isOpen, onClose, enquiry = null, onSuccess }) => {
 
   if (!enquiry) return null;
 
-  // Allowed transitions map
   const allowedTransitionsMap = {
     NEW: ['NEW', 'IN_PROGRESS', 'CANCELLED'],
     IN_PROGRESS: ['IN_PROGRESS', 'RESPONDED', 'CANCELLED'],

@@ -1,6 +1,3 @@
-/**
- * Password Reset Email Template
- */
 const getPasswordResetTemplate = ({ userName, resetUrl }) => {
   const subject = 'Mobile-Adda — Password Reset Request';
   const html = `

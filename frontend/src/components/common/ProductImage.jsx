@@ -2,17 +2,10 @@ import React, { useState } from 'react';
 import { Smartphone, Wrench, Package } from 'lucide-react';
 import { getImageUrl } from '../../utils/image';
 
-/**
- * Reusable ProductImage component with:
- * - Shimmer loading state
- * - Automatic URL normalization (backend /uploads handling)
- * - Safe fallback placeholder on error or missing image
- * - Type-aware icon fallbacks (mobile, part, or general product)
- */
 const ProductImage = ({
   src,
   alt = 'Product image',
-  type = 'mobile', // 'mobile' | 'part' | 'category' | 'general'
+  type = 'mobile',
   className = '',
   imgClassName = 'w-full h-full object-contain',
   fallbackClassName = 'flex flex-col items-center justify-center text-slate-300 gap-1 p-4',

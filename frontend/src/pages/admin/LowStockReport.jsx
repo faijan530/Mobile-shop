@@ -63,7 +63,7 @@ const LowStockReport = () => {
       )}
 
       <div className="space-y-6">
-        {/* Navigation Breadcrumb */}
+
         <div>
           <button
             onClick={() => navigate('/admin/inventory')}
@@ -74,7 +74,6 @@ const LowStockReport = () => {
           </button>
         </div>
 
-        {/* Banner */}
         <div className="bg-amber-500/10 border border-amber-200 p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="p-2 bg-amber-500 text-white rounded-xl shadow-sm shrink-0">
@@ -89,7 +88,6 @@ const LowStockReport = () => {
           </div>
         </div>
 
-        {/* Data Table Body */}
         {loading ? (
           <div className="bg-white rounded-2xl border border-slate-200/80 p-16">
             <Loader text="Analyzing component thresholds..." />

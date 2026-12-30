@@ -1,6 +1,5 @@
 const { z } = require('zod');
 
-// Brand Validators
 const createBrandSchema = z.object({
   name: z.string().trim().min(2, { message: 'Brand name must be at least 2 characters long' }),
   logoUrl: z.string().trim().url({ message: 'Invalid logo URL format' }).optional().nullable().or(z.literal('')),
@@ -15,7 +14,6 @@ const updateBrandStatusSchema = z.object({
   status: z.enum(['ACTIVE', 'INACTIVE'], { message: 'Status must be ACTIVE or INACTIVE' }),
 });
 
-// Mobile Validators
 const createMobileSchema = z.object({
   brandId: z.string().uuid({ message: 'Valid brand ID is required' }),
   name: z.string().trim().min(2, { message: 'Mobile name must be at least 2 characters long' }),
@@ -83,14 +81,12 @@ const updateFeaturedSchema = z.object({
   featured: z.boolean({ message: 'Featured must be a boolean value' }),
 });
 
-// Image Validators
 const addImageSchema = z.object({
   imageUrl: z.string().trim().min(1, { message: 'Image URL is required' }),
   isPrimary: z.preprocess((val) => (val === 'true' || val === true ? true : val === 'false' || val === false ? false : undefined), z.boolean().optional()),
   sortOrder: z.coerce.number().int().optional(),
 });
 
-// Query Validation Schemas for Search, Filtering & Sorting
 const getMobilesQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional().default(1),
   limit: z.coerce.number().int().positive().max(100).optional().default(10),

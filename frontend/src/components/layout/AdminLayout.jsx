@@ -16,15 +16,13 @@ const AdminLayout = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-slate-50 flex">
-      {/* Reusable Logout Confirmation Modal */}
+
       <LogoutModal isOpen={isLogoutModalOpen} onClose={() => setIsLogoutModalOpen(false)} />
 
-      {/* Admin Sidebar */}
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
-        {/* Admin Topbar Header */}
+
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 h-16 px-4 sm:px-6 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -45,10 +43,9 @@ const AdminLayout = ({ children }) => {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Interactive Notification Bell Dropdown */}
+
             <NotificationDropdown />
 
-            {/* Top-Right Interactive Super Admin Account Menu */}
             <div className="relative border-l border-slate-200/80 pl-3">
               <button
                 onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
@@ -117,7 +114,6 @@ const AdminLayout = ({ children }) => {
           </div>
         </header>
 
-        {/* Page Body Container */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           {children}
         </main>

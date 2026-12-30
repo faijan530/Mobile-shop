@@ -1,15 +1,9 @@
 import React from 'react';
 
-/**
- * Base skeleton element with pulse animation
- */
 export const Skeleton = ({ className = '' }) => (
   <div className={`bg-slate-200/80 animate-pulse rounded-xl ${className}`} />
 );
 
-/**
- * Skeleton placeholder for dashboard metric/KPI card
- */
 export const KpiSkeleton = () => (
   <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
     <div className="flex items-center justify-between">
@@ -21,9 +15,6 @@ export const KpiSkeleton = () => (
   </div>
 );
 
-/**
- * Skeleton placeholder for catalog item cards
- */
 export const CardSkeleton = () => (
   <div className="bg-white rounded-2xl border border-slate-200/80 p-4 space-y-3">
     <Skeleton className="w-full h-44 rounded-xl" />
@@ -40,9 +31,6 @@ export const CardSkeleton = () => (
   </div>
 );
 
-/**
- * Skeleton placeholder for data tables
- */
 export const TableSkeleton = ({ rows = 5, cols = 4 }) => (
   <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
     <div className="p-4 border-b border-slate-100 flex items-center justify-between">

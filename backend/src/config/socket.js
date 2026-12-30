@@ -4,9 +4,6 @@ const env = require('./env');
 
 let io = null;
 
-/**
- * Initialize Socket.IO server attached to HTTP Server instance
- */
 const initSocket = (server) => {
   const rawOrigins = env.CLIENT_URL || 'http://localhost:5173';
   const allowedOrigins = rawOrigins.split(',').map((url) => url.trim().replace(/\/$/, ''));
@@ -36,7 +33,6 @@ const initSocket = (server) => {
     pingTimeout: 20000,
   });
 
-  // JWT Authentication & Authorization Middleware for Sockets
   io.use((socket, next) => {
     try {
       const authHeader = socket.handshake.auth?.token || socket.handshake.headers?.authorization;
@@ -64,7 +60,6 @@ const initSocket = (server) => {
     }
   });
 
-  // Connection Handler & Room Assignment
   io.on('connection', (socket) => {
     const { userId, role } = socket.user || {};
 
@@ -78,16 +73,12 @@ const initSocket = (server) => {
     }
 
     socket.on('disconnect', () => {
-      // Automatic cleanup handled by socket.io
     });
   });
 
   return io;
 };
 
-/**
- * Get active Socket.IO server instance
- */
 const getIO = () => {
   if (!io) {
     console.warn('⚠️ [SOCKET.IO WARNING]: Socket.IO server is not initialized yet.');

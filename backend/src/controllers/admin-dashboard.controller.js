@@ -3,10 +3,6 @@ const { getAuditLogs: fetchAuditLogs } = require('../services/audit.service');
 const { sendSuccess } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 
-/**
- * Controller for Super Admin Dashboard Overview
- * Endpoint: GET /api/v1/admin/dashboard
- */
 const getDashboard = async (req, res, next) => {
   try {
     const stats = await adminDashboardService.getDashboardStatistics();
@@ -16,10 +12,6 @@ const getDashboard = async (req, res, next) => {
   }
 };
 
-/**
- * Controller for Recent Enquiries Widget
- * Endpoint: GET /api/v1/admin/dashboard/recent-enquiries
- */
 const getRecentEnquiries = async (req, res, next) => {
   try {
     const limit = req.query.limit || 5;
@@ -30,10 +22,6 @@ const getRecentEnquiries = async (req, res, next) => {
   }
 };
 
-/**
- * Controller for Recent Requests Widget
- * Endpoint: GET /api/v1/admin/dashboard/recent-requests
- */
 const getRecentRequests = async (req, res, next) => {
   try {
     const limit = req.query.limit || 5;
@@ -44,10 +32,6 @@ const getRecentRequests = async (req, res, next) => {
   }
 };
 
-/**
- * Controller for Attention / Action Required Items Widget
- * Endpoint: GET /api/v1/admin/dashboard/attention
- */
 const getAttentionItems = async (req, res, next) => {
   try {
     const attention = await adminDashboardService.getAttentionItems();
@@ -57,10 +41,6 @@ const getAttentionItems = async (req, res, next) => {
   }
 };
 
-/**
- * Controller for Audit Logs View
- * Endpoint: GET /api/v1/admin/audit-logs
- */
 const getAuditLogs = async (req, res, next) => {
   try {
     const result = await fetchAuditLogs(req.query);

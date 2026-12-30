@@ -37,7 +37,6 @@ const CustomerRequestDetails = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Cancellation Modal state
   const [isCancelModalOpen, setIsCancelModalOpen] = useState(false);
   const [cancellationReasonInput, setCancellationReasonInput] = useState('');
   const [isSubmittingCancel, setIsSubmittingCancel] = useState(false);
@@ -123,7 +122,6 @@ const CustomerRequestDetails = () => {
     <CustomerLayout>
       <Breadcrumb />
 
-      {/* Back button link */}
       <div className="mb-6">
         <Link
           to="/customer/requests"
@@ -148,7 +146,7 @@ const CustomerRequestDetails = () => {
         </div>
       ) : request ? (
         <div className="max-w-4xl mx-auto space-y-6">
-          {/* Header Card */}
+
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -166,7 +164,6 @@ const CustomerRequestDetails = () => {
             </div>
           </div>
 
-          {/* Timeline Card */}
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8">
             <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-4">Lifecycle Status Timeline</h3>
             <RequestTimeline status={request.status} />
@@ -179,7 +176,6 @@ const CustomerRequestDetails = () => {
             </div>
           )}
 
-          {/* Requested Item Spec Card */}
           <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-4">
             <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Requested Item Details</h3>
             <div className="flex items-center gap-4">
@@ -221,7 +217,6 @@ const CustomerRequestDetails = () => {
             </div>
           </div>
 
-          {/* Request Cancelled Banner */}
           {request.status === 'CANCELLED' && (
             <div className="p-5 bg-rose-50/80 border border-rose-200/80 rounded-3xl text-xs space-y-2">
               <div className="flex items-center gap-2 font-bold text-rose-900 text-sm">
@@ -244,7 +239,6 @@ const CustomerRequestDetails = () => {
             </div>
           )}
 
-          {/* Cancellation Request Review Alert Banner */}
           {request.status === 'PROCESSING' && request.cancellationRequested && (
             <div className="p-5 bg-amber-50/80 border border-amber-200/80 rounded-3xl text-xs space-y-2">
               <div className="flex items-center gap-2 font-bold text-amber-900 text-sm">
@@ -265,7 +259,6 @@ const CustomerRequestDetails = () => {
             </div>
           )}
 
-          {/* Customer Original Notes (Read-Only) */}
           {request.notes && (
             <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 space-y-2">
               <h3 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">My Additional Notes</h3>
@@ -275,7 +268,6 @@ const CustomerRequestDetails = () => {
             </div>
           )}
 
-          {/* Action Bar Footer */}
           <div className="flex items-center justify-between pt-4 border-t border-slate-200">
             {['PENDING', 'CONFIRMED'].includes(request.status) ? (
               <Button
@@ -310,7 +302,6 @@ const CustomerRequestDetails = () => {
         </div>
       ) : null}
 
-      {/* CANCELLATION REASON MODAL */}
       {isCancelModalOpen && request && (
         <Modal
           isOpen={isCancelModalOpen}

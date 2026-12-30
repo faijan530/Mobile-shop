@@ -38,7 +38,7 @@ const StatsStrip = () => {
     <section aria-label="Customer Trust & Stats" className="pt-2">
       <ScrollReveal>
         <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-          {/* 4 Stats Glass Pills */}
+
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 w-full lg:w-auto flex-1">
             {statsData.map((stat, idx) => {
               const Icon = stat.icon;
@@ -63,7 +63,6 @@ const StatsStrip = () => {
             })}
           </div>
 
-          {/* Need Help Floating / Inline Chat Trigger */}
           <div className="flex items-center gap-2.5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-blue-200/80 shadow-md hover:shadow-lg transition-all shrink-0 cursor-pointer group">
             <div className="text-right">
               <div className="text-xs font-bold text-slate-800 leading-none">Need Help?</div>

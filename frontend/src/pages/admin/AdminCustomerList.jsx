@@ -46,17 +46,14 @@ const AdminCustomerList = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Selected User Modal State
   const [selectedUser, setSelectedUser] = useState(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
 
-  // Status Change Confirmation Modal State
   const [statusModalUser, setStatusModalUser] = useState(null);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [statusActionError, setStatusActionError] = useState('');
 
-  // React Query: Admin Customers list
   const adminUserQueryParams = {
     page: currentPage,
     limit: 10,
@@ -96,11 +93,9 @@ const AdminCustomerList = () => {
     try {
       setSelectedUser(user);
       setIsDetailModalOpen(true);
-      // Fetch full details with count
       const res = await adminUserService.getAdminUserById(user.id);
       setSelectedUser(res.data?.user || user);
     } catch (err) {
-      // Fallback to existing user object
     }
   };
 
@@ -149,7 +144,7 @@ const AdminCustomerList = () => {
       <Breadcrumb />
 
       <div className="space-y-6">
-        {/* Page Header */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
           <div>
             <h1 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
@@ -161,7 +156,6 @@ const AdminCustomerList = () => {
           </div>
         </div>
 
-        {/* Filter & Search Bar */}
         <Card className="border-slate-200">
           <CardBody className="p-4">
             <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row items-center gap-3">
@@ -201,7 +195,6 @@ const AdminCustomerList = () => {
           </CardBody>
         </Card>
 
-        {/* Content Section */}
         {isLoading ? (
           <div className="py-20">
             <Loader text="Loading customer accounts..." />
@@ -327,7 +320,6 @@ const AdminCustomerList = () => {
               </table>
             </div>
 
-            {/* Pagination Footer */}
             {pagination.totalPages > 1 && (
               <div className="p-4 border-t border-slate-100 bg-slate-50/50">
                 <Pagination
@@ -343,7 +335,6 @@ const AdminCustomerList = () => {
         )}
       </div>
 
-      {/* CUSTOMER DETAIL MODAL */}
       {isDetailModalOpen && selectedUser && (
         <Modal
           isOpen={isDetailModalOpen}
@@ -430,7 +421,6 @@ const AdminCustomerList = () => {
         </Modal>
       )}
 
-      {/* ACCOUNT STATUS CONFIRMATION MODAL */}
       {isStatusModalOpen && statusModalUser && (
         <Modal
           isOpen={isStatusModalOpen}

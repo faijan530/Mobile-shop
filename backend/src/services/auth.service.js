@@ -6,18 +6,12 @@ const { HTTP_STATUS, ERROR_CODES, ROLES } = require('../utils/constants');
 const notificationService = require('./notification.service');
 const env = require('../config/env');
 
-/**
- * Public Customer Registration Service
- * MANDATORY SECURITY RULE: Public registration ALWAYS creates a CUSTOMER.
- * Any role specified by the caller is strictly ignored.
- */
 const registerCustomer = async (data) => {
   const { name, email, mobileNumber, password } = data;
 
   const normalizedEmail = email ? email.trim().toLowerCase() : null;
   const normalizedMobile = mobileNumber ? mobileNumber.trim() : null;
 
-  // Check duplicate email or mobile number
   const existingUser = await prisma.user.findFirst({
     where: {
       OR: [
@@ -35,28 +29,24 @@ const registerCustomer = async (data) => {
     );
   }
 
-  // Hash password using bcrypt
   const hashedPassword = await hashPassword(password);
 
-  // Perform INSERT operation in Neon PostgreSQL with enforced CUSTOMER role
   const newUser = await prisma.user.create({
     data: {
       name: name.trim(),
       email: normalizedEmail,
       mobileNumber: normalizedMobile,
       password: hashedPassword,
-      role: ROLES.CUSTOMER, // Strict hardcoded role protection
+      role: ROLES.CUSTOMER,
       isActive: true,
     },
   });
 
-  // Generate JWT token
   const token = generateToken({
     userId: newUser.id,
     role: newUser.role,
   });
 
-  // Create Welcome Notification (Failure Isolated)
   notificationService.createNotification({
     userId: newUser.id,
     type: 'ACCOUNT_CREATED',
@@ -65,7 +55,6 @@ const registerCustomer = async (data) => {
     message: 'Your customer account has been created successfully.',
   }).catch((err) => console.error('⚠️ [ASYNC BACKGROUND ERROR]:', err?.message || err));
 
-  // Remove password hash from returned user object
   const { password: _, ...userWithoutPassword } = newUser;
 
   return {
@@ -74,9 +63,6 @@ const registerCustomer = async (data) => {
   };
 };
 
-/**
- * Login Service for Customers and Super Admins
- */
 const loginUser = async (data) => {
   const { password } = data;
   const rawQuery = (data.emailOrMobile || data.email || data.identifier || data.mobileNumber || '').trim();
@@ -107,7 +93,6 @@ const loginUser = async (data) => {
     );
   }
 
-  // Verify password with bcrypt
   const isMatch = await comparePassword(password, user.password);
   if (!isMatch) {
     throw new AppError(
@@ -117,7 +102,6 @@ const loginUser = async (data) => {
     );
   }
 
-  // Generate JWT token
   const token = generateToken({
     userId: user.id,
     role: user.role,
@@ -131,9 +115,6 @@ const loginUser = async (data) => {
   };
 };
 
-/**
- * Seed initial Super Admin account from validated environment configuration if none exists
- */
 const seedInitialSuperAdmin = async () => {
   try {
     const adminCount = await prisma.user.count({

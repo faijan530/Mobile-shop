@@ -19,7 +19,6 @@ const CustomerPartsCatalog = () => {
   const { socket } = useSocket();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // State from URL query params
   const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
   const debouncedSearchTerm = useDebounce(searchTerm, 350);
 
@@ -32,7 +31,6 @@ const CustomerPartsCatalog = () => {
 
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
-  // Sync state with URL params
   useEffect(() => {
     setSearchTerm(searchParams.get('search') || '');
     setSelectedCategory(searchParams.get('categoryId') || '');
@@ -43,7 +41,6 @@ const CustomerPartsCatalog = () => {
     setCurrentPage(parseInt(searchParams.get('page') || '1', 10));
   }, [searchParams]);
 
-  // Realtime Socket listener for parts catalog synchronization
   useEffect(() => {
     if (!socket) return;
 
@@ -62,7 +59,6 @@ const CustomerPartsCatalog = () => {
     };
   }, [socket, queryClient]);
 
-  // React Query: Fetch active part categories (Long-lived cache)
   const { data: categoryRes } = useQuery({
     queryKey: ['partCategories', { status: 'ACTIVE', limit: 100 }],
     queryFn: ({ signal }) => partsService.getPartCategories({ status: 'ACTIVE', limit: 100 }, { signal }),
@@ -70,7 +66,6 @@ const CustomerPartsCatalog = () => {
   });
   const categories = categoryRes?.data || [];
 
-  // React Query: Fetch parts (Medium cache + AbortSignal cancellation)
   const partQueryParams = {
     page: currentPage,
     limit: 12,
@@ -144,7 +139,6 @@ const CustomerPartsCatalog = () => {
     setSearchParams(updated);
   };
 
-  // Construct active filter chips
   const activeChips = [];
   if (searchTerm) activeChips.push({ key: 'search', label: 'Search', value: searchTerm });
   if (selectedCategory) {
@@ -171,7 +165,7 @@ const CustomerPartsCatalog = () => {
   return (
     <CustomerLayout>
       <div className="space-y-6">
-        {/* iOS Hero Banner */}
+
         <section className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden">
           <div className="max-w-2xl relative z-10 space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold rounded-full">
@@ -186,7 +180,6 @@ const CustomerPartsCatalog = () => {
           </div>
         </section>
 
-        {/* Search & Control Bar */}
         <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border border-slate-200/80 space-y-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
@@ -207,7 +200,6 @@ const CustomerPartsCatalog = () => {
             </button>
           </form>
 
-          {/* Controls Row */}
           <div className="flex items-center justify-between pt-2 border-t border-slate-100">
             <button
               onClick={() => setIsMobileFilterOpen(true)}
@@ -230,9 +222,8 @@ const CustomerPartsCatalog = () => {
           <FilterChips chips={activeChips} onRemoveChip={handleRemoveChip} onClearAll={handleClearAllFilters} />
         </div>
 
-        {/* Content Layout: Sidebar + Grid */}
         <div className="flex gap-6 items-start">
-          {/* Desktop Persistent Sidebar */}
+
           <aside className="hidden lg:block w-64 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-5 shrink-0 sticky top-20">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
@@ -245,7 +236,6 @@ const CustomerPartsCatalog = () => {
               )}
             </div>
 
-            {/* Category Filter */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-700">Category</label>
               <select
@@ -262,7 +252,6 @@ const CustomerPartsCatalog = () => {
               </select>
             </div>
 
-            {/* Stock Status Filter */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-700">Stock Availability</label>
               <select
@@ -277,7 +266,6 @@ const CustomerPartsCatalog = () => {
               </select>
             </div>
 
-            {/* Price Range Filter */}
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-700">Price Range (₹)</label>
               <div className="flex items-center gap-2">
@@ -302,7 +290,6 @@ const CustomerPartsCatalog = () => {
             </div>
           </aside>
 
-          {/* Results Grid */}
           <main className="flex-1 min-w-0">
             {isLoading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -322,7 +309,6 @@ const CustomerPartsCatalog = () => {
                   ))}
                 </div>
 
-                {/* Pagination */}
                 <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
                   <Pagination
                     currentPage={currentPage}
@@ -338,7 +324,6 @@ const CustomerPartsCatalog = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex bg-slate-900/50 backdrop-blur-xs lg:hidden animate-fade-in">
           <div className="ml-auto w-80 max-w-full bg-white h-full shadow-2xl p-5 overflow-y-auto space-y-5">
@@ -351,7 +336,6 @@ const CustomerPartsCatalog = () => {
               </button>
             </div>
 
-            {/* Category */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Category</label>
               <select
@@ -371,7 +355,6 @@ const CustomerPartsCatalog = () => {
               </select>
             </div>
 
-            {/* Stock Status */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Stock Availability</label>
               <select
@@ -389,7 +372,6 @@ const CustomerPartsCatalog = () => {
               </select>
             </div>
 
-            {/* Price Range */}
             <div className="space-y-1.5">
               <label className="text-xs font-semibold text-slate-700">Price Range (₹)</label>
               <div className="flex items-center gap-2">
@@ -411,7 +393,6 @@ const CustomerPartsCatalog = () => {
               </div>
             </div>
 
-            {/* Actions */}
             <div className="pt-4 border-t flex gap-2">
               <button
                 onClick={() => {

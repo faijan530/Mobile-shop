@@ -14,7 +14,6 @@ export const SocketProvider = ({ children }) => {
   const socketRef = useRef(null);
 
   useEffect(() => {
-    // 1. If unauthenticated or token missing, disconnect any existing socket and reset state
     if (!isAuthenticated || !token) {
       if (socketRef.current) {
         socketRef.current.disconnect();
@@ -25,11 +24,9 @@ export const SocketProvider = ({ children }) => {
       return;
     }
 
-    // Determine backend socket server URL
     const rawApiUrl = import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000';
     const socketBaseUrl = rawApiUrl.replace(/\/api\/v1\/?$/, '').trim().replace(/\/$/, '');
 
-    // 2. Prevent duplicate connection if socket already exists for this exact token
     if (socketRef.current) {
       if (socketRef.current.auth?.token === token && socketRef.current.connected) {
         return;
@@ -38,7 +35,6 @@ export const SocketProvider = ({ children }) => {
       socketRef.current = null;
     }
 
-    // 3. Initialize single Socket.IO client instance with failure-isolation
     let socketInstance = null;
     try {
       socketInstance = io(socketBaseUrl, {
@@ -71,7 +67,6 @@ export const SocketProvider = ({ children }) => {
       setIsConnected(false);
     }
 
-    // 4. Cleanup socket connection on component unmount or auth token change
     return () => {
       if (socketInstance) {
         socketInstance.off('connect');

@@ -13,7 +13,6 @@ export const NotificationProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Fetch unread notification count safely
   const fetchUnreadCount = useCallback(async () => {
     if (!isAuthenticated) {
       setUnreadCount(0);
@@ -25,12 +24,10 @@ export const NotificationProvider = ({ children }) => {
         setUnreadCount(response.data.count);
       }
     } catch (err) {
-      // Failure isolation: log silently without crashing UI
       console.warn('Unable to fetch unread notification count:', err.message);
     }
   }, [isAuthenticated]);
 
-  // Fetch recent notifications for dropdown panel
   const fetchRecentNotifications = useCallback(async () => {
     if (!isAuthenticated) {
       setRecentNotifications([]);
@@ -50,18 +47,15 @@ export const NotificationProvider = ({ children }) => {
     }
   }, [isAuthenticated]);
 
-  // Mark notification as read (Updates local state & decrements count)
   const markAsRead = async (id) => {
     if (!id) return;
-    
-    // Find target in current local state
+
     const target = recentNotifications.find((n) => n.id === id);
     const isUnread = target ? (!target.readAt && target.status !== 'READ') : true;
 
     try {
       await notificationService.markAsRead(id);
-      
-      // Update local state idempotently
+
       setRecentNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, readAt: new Date().toISOString(), status: 'READ' } : n))
       );
@@ -74,7 +68,6 @@ export const NotificationProvider = ({ children }) => {
     }
   };
 
-  // Synchronize on authentication change
   useEffect(() => {
     if (isAuthenticated) {
       fetchUnreadCount();
@@ -84,7 +77,6 @@ export const NotificationProvider = ({ children }) => {
     }
   }, [isAuthenticated, fetchUnreadCount]);
 
-  // Realtime notification listener via Socket.IO
   useEffect(() => {
     if (!socket || !isAuthenticated) return;
 

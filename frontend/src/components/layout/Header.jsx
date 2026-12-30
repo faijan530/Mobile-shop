@@ -53,7 +53,7 @@ const Header = () => {
         transition: 'all 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      {/* ─── Decorative Ambient Orbs (header-only overflow bounded) ─── */}
+
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
           className="absolute pointer-events-none anim-float-sm"
@@ -106,12 +106,11 @@ const Header = () => {
         />
       </div>
 
-      {/* Reusable Logout Confirmation Modal */}
       <LogoutModal isOpen={isLogoutModalOpen} onClose={() => setIsLogoutModalOpen(false)} />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-3 sm:gap-4">
-          {/* Brand Logo & Name */}
+
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
             <div
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden flex items-center justify-center shrink-0 group-hover:scale-110 transition-all duration-300"
@@ -135,21 +134,17 @@ const Header = () => {
             </div>
           </Link>
 
-          {/* Global Search Bar (Desktop/Tablet) */}
           <GlobalSearchBar className="hidden sm:block w-48 md:w-60 lg:w-80 xl:w-96" />
 
-          {/* Desktop Navigation Links */}
           <Navbar className="hidden md:flex" />
 
-          {/* Action Controls & User Area */}
           <div className="flex items-center gap-2 sm:gap-2.5">
 
             {isAuthenticated ? (
               <>
-                {/* Interactive Notification Bell Dropdown */}
+
                 <NotificationDropdown />
 
-                {/* User Dropdown */}
                 <div className="relative" ref={userDropdownRef}>
                   <button
                     onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
@@ -336,8 +331,6 @@ const Header = () => {
               </div>
             )}
 
-
-            {/* Mobile/Tablet Menu Toggle */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle navigation menu"
@@ -354,13 +347,11 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile Search Bar (under logo on small screens < 640px) */}
         <div className="block sm:hidden pb-3">
           <GlobalSearchBar className="w-full" />
         </div>
       </div>
 
-      {/* Mobile/Tablet Drawer Menu */}
       {isMenuOpen && (
         <div
           className="hidden sm:block md:hidden px-4 py-3 space-y-1 anim-slide-down"

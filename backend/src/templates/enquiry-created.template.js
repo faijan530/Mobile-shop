@@ -1,6 +1,3 @@
-/**
- * Enquiry Created Email Template
- */
 const getEnquiryCreatedTemplate = ({ userName, enquirySubject, message }) => {
   const subject = `Mobile-Adda — Enquiry Received: "${enquirySubject}"`;
   const html = `

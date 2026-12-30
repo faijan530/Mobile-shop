@@ -4,7 +4,6 @@ const { authenticateToken } = require('../middleware/auth.middleware');
 
 const router = express.Router();
 
-// Customer Enquiry Routes (Require Authentication)
 router.use(authenticateToken);
 
 router.post('/', enquiryController.createEnquiry);

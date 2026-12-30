@@ -28,7 +28,6 @@ const Profile = ({ embedded = false }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [toastMsg, setToastMsg] = useState(null);
 
-  // DPDP state
   const [downloading, setDownloading] = useState(false);
   const [withdrawing, setWithdrawing] = useState(false);
   const [marketingConsent, setMarketingConsent] = useState(true);
@@ -36,7 +35,6 @@ const Profile = ({ embedded = false }) => {
   const [erasureReason, setErasureReason] = useState('');
   const [submittingErasure, setSubmittingErasure] = useState(false);
 
-  // Edit form state
   const [name, setName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
 
@@ -180,7 +178,7 @@ const Profile = ({ embedded = false }) => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Left Card: Account Overview */}
+
             <div className="md:col-span-1 space-y-6">
               <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-6 text-center">
                 {isSuperAdmin ? (
@@ -205,14 +203,12 @@ const Profile = ({ embedded = false }) => {
                 </div>
               </div>
 
-              {/* DPDP Privacy Rights Card */}
               <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs p-5 space-y-4">
                 <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                   <Shield className="w-4 h-4 text-blue-600" />
                   <h3 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider">DPDP Privacy & Data</h3>
                 </div>
 
-                {/* 1. Export Data */}
                 <div className="space-y-1.5">
                   <p className="text-[11px] font-bold text-slate-700">Right to Access & Portability</p>
                   <button
@@ -225,7 +221,6 @@ const Profile = ({ embedded = false }) => {
                   </button>
                 </div>
 
-                {/* 2. Consent Preferences */}
                 <div className="pt-2 border-t border-slate-100 space-y-1.5">
                   <p className="text-[11px] font-bold text-slate-700">Consent Preferences</p>
                   <div className="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
@@ -244,7 +239,6 @@ const Profile = ({ embedded = false }) => {
                   </div>
                 </div>
 
-                {/* 3. Data Erasure Request */}
                 {!isSuperAdmin && (
                   <div className="pt-2 border-t border-slate-100 space-y-1.5">
                     <p className="text-[11px] font-bold text-slate-700">Right to Erasure</p>
@@ -260,7 +254,6 @@ const Profile = ({ embedded = false }) => {
               </div>
             </div>
 
-            {/* Right Card: Account Details & Edit Form */}
             <div className="md:col-span-2 bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
               <div className="bg-slate-50/80 px-6 py-4 border-b border-slate-100">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
@@ -355,7 +348,6 @@ const Profile = ({ embedded = false }) => {
         )}
       </div>
 
-      {/* Data Erasure Request Modal */}
       {showErasureModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-fade-in">
           <form onSubmit={handleRequestErasure} className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">

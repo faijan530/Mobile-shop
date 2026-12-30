@@ -14,10 +14,8 @@ const LogoutModal = ({ isOpen, onClose }) => {
   const handleConfirmLogout = async () => {
     setLoading(true);
     try {
-      // Call stateless backend logout endpoint
       await apiClient.post('/auth/logout');
     } catch (err) {
-      // Even if network call fails, proceed with client logout
     } finally {
       logout();
       setLoading(false);

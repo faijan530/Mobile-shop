@@ -71,7 +71,7 @@ const StockHistoryModal = ({ isOpen, onClose, part }) => {
       maxWidth="max-w-3xl"
     >
       <div className="space-y-4">
-        {/* Part Header Banner */}
+
         <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs">
           <div>
             <span className="font-semibold text-slate-900">{part?.name}</span>
@@ -83,7 +83,6 @@ const StockHistoryModal = ({ isOpen, onClose, part }) => {
           </div>
         </div>
 
-        {/* Content Section */}
         {loading ? (
           <div className="py-12">
             <Loader text="Loading audit log history..." />
@@ -133,7 +132,6 @@ const StockHistoryModal = ({ isOpen, onClose, part }) => {
           </div>
         )}
 
-        {/* Pagination */}
         {!loading && history.length > 0 && pagination.totalPages > 1 && (
           <div className="pt-2">
             <Pagination

@@ -3,9 +3,6 @@ const { globalSearchQuerySchema } = require('../validators/catalog.validator');
 const { sendSuccess } = require('../utils/response');
 const { ROLES } = require('../utils/constants');
 
-/**
- * Handle Unified Global Search across Mobiles, Parts, Brands, and Categories.
- */
 const globalSearch = async (req, res, next) => {
   try {
     const validatedQuery = globalSearchQuerySchema.parse(req.query);
@@ -19,9 +16,6 @@ const globalSearch = async (req, res, next) => {
   }
 };
 
-/**
- * Handle Catalog Filter Metadata retrieval.
- */
 const getCatalogFilters = async (req, res, next) => {
   try {
     const userRole = req.user?.role || ROLES.CUSTOMER;

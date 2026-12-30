@@ -37,9 +37,9 @@ const RequestTimeline = ({ status }) => {
   return (
     <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-100">
       <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Request Progress Lifecycle</h4>
-      
+
       <div className="relative flex items-center justify-between">
-        {/* Progress Connecting Line */}
+
         <div className="absolute top-1/2 left-4 right-4 -translate-y-1/2 h-1 bg-slate-200 z-0">
           <div
             className="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500"
@@ -47,7 +47,6 @@ const RequestTimeline = ({ status }) => {
           />
         </div>
 
-        {/* Step Circles */}
         {STEPS.map((step, idx) => {
           const Icon = step.icon;
           const isCompleted = idx < currentIndex;

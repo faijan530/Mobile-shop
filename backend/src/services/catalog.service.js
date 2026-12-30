@@ -1,9 +1,6 @@
 const { prisma } = require('../config/database');
 const { ROLES } = require('../utils/constants');
 
-/**
- * Unified Global Search across Mobiles, Parts, Brands, and PartCategories.
- */
 const unifiedSearch = async (queryText = '', userRole = ROLES.CUSTOMER, limitParam = 5) => {
   const search = queryText?.trim();
   const limit = Math.min(50, Math.max(1, parseInt(limitParam, 10) || 5));
@@ -18,7 +15,6 @@ const unifiedSearch = async (queryText = '', userRole = ROLES.CUSTOMER, limitPar
     };
   }
 
-  // Role visibility filters
   const mobileWhere = {
     OR: [
       { name: { contains: search, mode: 'insensitive' } },
@@ -136,9 +132,6 @@ const unifiedSearch = async (queryText = '', userRole = ROLES.CUSTOMER, limitPar
   };
 };
 
-/**
- * Get dynamic metadata for catalog filters (price min/max, distinct specs, active brands & categories).
- */
 const getCatalogFilterMetadata = async (userRole = ROLES.CUSTOMER) => {
   const mobileWhere = userRole !== ROLES.SUPER_ADMIN ? { status: { in: ['ACTIVE', 'OUT_OF_STOCK'] }, brand: { status: 'ACTIVE' } } : {};
   const partWhere = userRole !== ROLES.SUPER_ADMIN ? { status: 'ACTIVE' } : {};

@@ -22,7 +22,6 @@ const NotificationDropdown = () => {
     markAsRead,
   } = useNotifications();
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -33,7 +32,6 @@ const NotificationDropdown = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Fetch recent notifications when dropdown opens
   const handleToggleDropdown = () => {
     const nextState = !isOpen;
     setIsOpen(nextState);
@@ -42,7 +40,6 @@ const NotificationDropdown = () => {
     }
   };
 
-  // Format relative timestamp or short date
   const formatTimeAgo = (dateString) => {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -55,15 +52,13 @@ const NotificationDropdown = () => {
     return date.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
   };
 
-  // Target view all route
   const viewAllRoute = role === ROLES.SUPER_ADMIN ? '/admin/notifications' : '/customer/notifications';
 
-  // Format badge display (0: hidden, 1-99: number, >99: 99+)
   const badgeText = unreadCount > 99 ? '99+' : unreadCount;
 
   return (
     <div className="relative" ref={dropdownRef}>
-      {/* Notification Bell Button */}
+
       <button
         onClick={handleToggleDropdown}
         className="p-2 text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition-colors relative"
@@ -78,10 +73,9 @@ const NotificationDropdown = () => {
         )}
       </button>
 
-      {/* Notification Dropdown Panel */}
       {isOpen && (
         <div className="absolute right-0 mt-2 w-80 sm:w-96 max-sm:fixed max-sm:left-3 max-sm:right-3 max-sm:top-16 max-sm:mt-1 max-sm:w-auto max-sm:right-auto bg-white rounded-2xl shadow-xl border border-slate-200 py-0 z-50 overflow-hidden animate-fade-in">
-          {/* Panel Header */}
+
           <div className="px-4 py-3 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-slate-900">Notifications</h3>
@@ -101,7 +95,6 @@ const NotificationDropdown = () => {
             </Link>
           </div>
 
-          {/* Panel Content Body */}
           <div className="max-h-80 max-sm:max-h-[calc(100vh-12rem)] overflow-y-auto divide-y divide-slate-100">
             {loading ? (
               <div className="p-6 flex flex-col items-center justify-center text-slate-500 gap-2">

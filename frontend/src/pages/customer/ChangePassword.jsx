@@ -44,7 +44,6 @@ const ChangePassword = ({ embedded = false }) => {
     setLoading(true);
 
     try {
-      // Call Backend PATCH /api/v1/users/change-password
       const res = await apiClient.patch('/users/change-password', {
         currentPassword,
         newPassword,

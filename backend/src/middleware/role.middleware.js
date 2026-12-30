@@ -1,10 +1,6 @@
 const { HTTP_STATUS, ERROR_CODES } = require('../utils/constants');
 const { sendError } = require('../utils/response');
 
-/**
- * Role-based Authorization Middleware
- * @param  {...string} allowedRoles - List of authorized roles (e.g. SUPER_ADMIN, CUSTOMER)
- */
 const authorizeRoles = (...allowedRoles) => {
   return (req, res, next) => {
     if (!req.user || !req.user.role) {

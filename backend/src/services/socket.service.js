@@ -1,11 +1,5 @@
 const { getIO } = require('../config/socket');
 
-/**
- * Failure-Isolated Helper: Emit Realtime Event to Specific User
- * @param {string} userId - Recipient User ID
- * @param {string} event - Realtime Event Name
- * @param {object} payload - Event Payload Data
- */
 const emitToUser = (userId, event, payload = {}) => {
   try {
     const io = getIO();
@@ -21,11 +15,6 @@ const emitToUser = (userId, event, payload = {}) => {
   }
 };
 
-/**
- * Failure-Isolated Helper: Emit Realtime Event to Admin Room ('admin')
- * @param {string} event - Realtime Event Name
- * @param {object} payload - Event Payload Data
- */
 const emitToAdmin = (event, payload = {}) => {
   try {
     const io = getIO();
@@ -41,11 +30,6 @@ const emitToAdmin = (event, payload = {}) => {
   }
 };
 
-/**
- * Failure-Isolated Helper: Broadcast Realtime Event to All Connected Sockets
- * @param {string} event - Realtime Event Name
- * @param {object} payload - Event Payload Data
- */
 const broadcastEvent = (event, payload = {}) => {
   try {
     const io = getIO();

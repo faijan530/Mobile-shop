@@ -2,7 +2,6 @@ const dotenv = require('dotenv');
 const { z } = require('zod');
 const path = require('path');
 
-// Load environment variables from .env file
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 const envSchema = z.object({

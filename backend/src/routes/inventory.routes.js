@@ -6,7 +6,6 @@ const { ROLES } = require('../utils/constants');
 
 const router = express.Router();
 
-// Super Admin Inventory Reports & Summary
 router.get('/low-stock', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.getLowStockReport);
 router.get('/out-of-stock', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.getOutOfStockReport);
 router.get('/summary', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.getInventorySummary);

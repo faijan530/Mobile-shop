@@ -2,10 +2,6 @@ const notificationService = require('../services/notification.service');
 const { sendSuccess, sendPaginated } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 
-/**
- * Customer / Admin: Get My Notifications (Paginated)
- * Endpoint: GET /api/v1/notifications
- */
 const getNotifications = async (req, res, next) => {
   try {
     const userId = req.user.userId;
@@ -16,10 +12,6 @@ const getNotifications = async (req, res, next) => {
   }
 };
 
-/**
- * Customer / Admin: Get Unread Notification Count
- * Endpoint: GET /api/v1/notifications/unread-count
- */
 const getUnreadCount = async (req, res, next) => {
   try {
     const userId = req.user.userId;
@@ -30,10 +22,6 @@ const getUnreadCount = async (req, res, next) => {
   }
 };
 
-/**
- * Customer / Admin: Mark Notification as Read (Strict Server-Side Ownership Enforced)
- * Endpoint: PATCH /api/v1/notifications/:id/read
- */
 const markAsRead = async (req, res, next) => {
   try {
     const userId = req.user.userId;
@@ -45,10 +33,6 @@ const markAsRead = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin Only: Retry Failed Email Notification
- * Endpoint: POST /api/v1/admin/notifications/:id/retry
- */
 const retryFailedNotification = async (req, res, next) => {
   try {
     const { id } = req.params;

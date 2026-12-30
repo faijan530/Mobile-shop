@@ -56,10 +56,9 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   return (
     <>
-      {/* Reusable Logout Confirmation Modal */}
+
       <LogoutModal isOpen={isLogoutModalOpen} onClose={() => setIsLogoutModalOpen(false)} />
 
-      {/* Mobile Backdrop */}
       {isOpen && (
         <div
           onClick={onClose}
@@ -67,7 +66,6 @@ const Sidebar = ({ isOpen, onClose }) => {
         />
       )}
 
-      {/* Sidebar Drawer */}
       <aside
         className={`fixed top-0 bottom-0 left-0 z-50 w-64 flex flex-col transition-transform duration-300 ease-in-out lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
@@ -76,7 +74,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           background: 'linear-gradient(180deg, #0f172a 0%, #1e293b 100%)',
         }}
       >
-        {/* Sidebar Header */}
+
         <div className="h-16 px-5 flex items-center justify-between border-b border-white/[0.06]">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 shadow-lg shrink-0 bg-slate-800">
@@ -95,7 +93,6 @@ const Sidebar = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* Navigation Items */}
         <nav className="flex-1 px-3 py-4 space-y-5 overflow-y-auto scrollbar-thin">
           {menuSections.map((section) => (
             <div key={section.label}>
@@ -134,7 +131,6 @@ const Sidebar = ({ isOpen, onClose }) => {
           ))}
         </nav>
 
-        {/* Footer Logout Button */}
         <div className="p-3 border-t border-white/[0.06]">
           <button
             onClick={() => setIsLogoutModalOpen(true)}

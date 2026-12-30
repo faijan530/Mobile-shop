@@ -39,8 +39,7 @@ const CustomerDashboard = () => {
     <CustomerLayout>
       <div className="space-y-6">
         <Breadcrumb />
-        
-        {/* Dashboard Welcome Header */}
+
         <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl relative overflow-hidden">
           <div className="relative z-10 space-y-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Welcome back, {user?.name || 'Customer'}!</h1>
@@ -50,7 +49,6 @@ const CustomerDashboard = () => {
           </div>
         </div>
 
-        {/* Metrics Summary Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
@@ -70,7 +68,6 @@ const CustomerDashboard = () => {
           })}
         </div>
 
-        {/* Recent Activity List */}
         <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <div className="flex items-center gap-2">

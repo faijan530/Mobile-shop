@@ -18,7 +18,7 @@ const formatCurrency = (val) => {
 
 const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuccess }) => {
   const navigate = useNavigate();
-  const [step, setStep] = useState(1); // 1: Form, 2: Review, 3: Success
+  const [step, setStep] = useState(1);
   const [quantity, setQuantity] = useState(1);
   const [subject, setSubject] = useState('');
   const [notes, setNotes] = useState('');
@@ -73,7 +73,7 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
       return;
     }
 
-    setStep(2); // Go to review step
+    setStep(2);
   };
 
   const handleSubmitRequest = async () => {
@@ -94,7 +94,7 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
       const reqData = res.data?.request || res.data;
 
       setCreatedRequest(reqData);
-      setStep(3); // Go to success step
+      setStep(3);
 
       if (onSuccess) {
         onSuccess(reqData);
@@ -123,10 +123,10 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
       }
       size="md"
     >
-      {/* STEP 1: FORM INPUT */}
+
       {step === 1 && (
         <form onSubmit={handleNextStep} className="space-y-4">
-          {/* Selected Item Card */}
+
           <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 flex items-center gap-3.5">
             <div className="p-3 bg-blue-600 text-white rounded-xl shadow-xs shrink-0">
               {isMobile ? <Smartphone className="w-6 h-6" /> : <Wrench className="w-6 h-6" />}
@@ -150,7 +150,6 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
             </div>
           )}
 
-          {/* Quantity Selector */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1.5">
               Quantity Requested <span className="text-rose-500">*</span>
@@ -186,7 +185,6 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
             </div>
           </div>
 
-          {/* Subject Field */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">Request Subject</label>
             <Input
@@ -197,7 +195,6 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
             />
           </div>
 
-          {/* Customer Notes */}
           <div>
             <label className="block text-xs font-bold text-slate-700 mb-1">
               Additional Notes / Instructions <span className="text-slate-400 font-normal">(Optional)</span>
@@ -212,13 +209,11 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
             />
           </div>
 
-          {/* Price Snapshot Calculation Summary */}
           <div className="p-4 bg-blue-50/70 border border-blue-100 rounded-2xl flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700">Total Price Snapshot</span>
             <span className="text-lg font-extrabold text-blue-600">{formatCurrency(totalPrice)}</span>
           </div>
 
-          {/* Modal Footer Buttons */}
           <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <Button type="button" variant="outline" size="sm" onClick={onClose} className="rounded-xl">
               Cancel
@@ -230,7 +225,6 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
         </form>
       )}
 
-      {/* STEP 2: REVIEW & CONFIRMATION */}
       {step === 2 && (
         <div className="space-y-4">
           <div className="p-4 bg-slate-50/80 rounded-2xl border border-slate-200/80 space-y-3">
@@ -308,7 +302,6 @@ const CreateRequestModal = ({ isOpen, onClose, mobile = null, part = null, onSuc
         </div>
       )}
 
-      {/* STEP 3: SUBMISSION SUCCESS */}
       {step === 3 && (
         <div className="text-center py-4 space-y-4">
           <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm border border-emerald-200">

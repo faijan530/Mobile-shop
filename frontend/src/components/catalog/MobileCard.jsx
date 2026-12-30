@@ -22,14 +22,13 @@ const MobileCard = ({ mobile }) => {
   const discountPercent = hasDiscount ? Math.round(((regularPrice - sellingPrice) / regularPrice) * 100) : 0;
   const activePrice = hasDiscount ? sellingPrice : regularPrice;
 
-  // Build specifications string (e.g. "8GB • 128GB")
   const specs = [mobile.ram, mobile.storage].filter(Boolean).join(' • ');
   const isInStock = mobile.status === 'ACTIVE';
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-3.5 sm:p-4 hover:shadow-md hover:border-slate-300 transition-all duration-200 flex flex-col justify-between group overflow-hidden h-full">
       <div className="space-y-3">
-        {/* Product Image & Badges Container */}
+
         <div className="relative w-full h-44 sm:h-48 bg-slate-50/80 rounded-xl flex items-center justify-center overflow-hidden border border-slate-100 group-hover:bg-blue-50/20 transition-colors p-2">
           <Link to={`/mobiles/${mobile.id}`} className="w-full h-full block">
             <ProductImage
@@ -40,7 +39,6 @@ const MobileCard = ({ mobile }) => {
             />
           </Link>
 
-          {/* Featured / Brand Badge */}
           {mobile.featured ? (
             <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-xs pointer-events-none">
               <Star className="w-3 h-3 fill-current" />
@@ -56,7 +54,6 @@ const MobileCard = ({ mobile }) => {
             </span>
           )}
 
-          {/* Wishlist Button */}
           <button
             type="button"
             onClick={(e) => {
@@ -75,7 +72,6 @@ const MobileCard = ({ mobile }) => {
           </button>
         </div>
 
-        {/* Brand & Title */}
         <div className="space-y-0.5">
           {mobile.brand?.name && (
             <p className="text-[11px] font-medium text-slate-400 leading-tight">
@@ -95,7 +91,6 @@ const MobileCard = ({ mobile }) => {
             </p>
           ) : null}
 
-          {/* Rating */}
           <div className="flex items-center gap-1 pt-0.5">
             <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
             <span className="text-xs font-bold text-slate-800">4.8</span>
@@ -104,7 +99,6 @@ const MobileCard = ({ mobile }) => {
         </div>
       </div>
 
-      {/* Price & Action Section */}
       <div className="pt-2.5 border-t border-slate-100 mt-2 space-y-2">
         <div className="flex items-center justify-between gap-1.5">
           <div className="flex items-baseline gap-1">
@@ -118,7 +112,6 @@ const MobileCard = ({ mobile }) => {
             )}
           </div>
 
-          {/* Stock badge */}
           {isInStock ? (
             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/80 shrink-0">
               In Stock

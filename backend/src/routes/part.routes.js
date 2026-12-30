@@ -8,17 +8,14 @@ const { ROLES } = require('../utils/constants');
 
 const router = express.Router();
 
-// Public / Customer & Admin Read Routes
 router.get('/', optionalAuthenticate, partController.getParts);
 router.get('/:id', optionalAuthenticate, partController.getPartById);
 
-// Super Admin Management Routes
 router.post('/', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), singleImageUpload, partController.createPart);
 router.patch('/:id', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), singleImageUpload, partController.updatePart);
 router.delete('/:id/image', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), partController.deletePartImage);
 router.patch('/:id/status', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), partController.updatePartStatus);
 
-// Super Admin Stock Operations & Inventory History Routes
 router.post('/:id/stock-in', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.stockIn);
 router.post('/:id/stock-out', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.stockOut);
 router.post('/:id/stock-adjustment', authenticateToken, authorizeRoles(ROLES.SUPER_ADMIN), inventoryController.stockAdjustment);

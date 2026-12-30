@@ -44,7 +44,6 @@ const StockInModal = ({ isOpen, onClose, part, onSuccess }) => {
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl font-medium">{error}</div>}
 
-        {/* Part Info Banner */}
         <div className="p-3.5 bg-blue-50/80 border border-blue-200/80 rounded-xl flex items-center justify-between">
           <div>
             <span className="text-[10px] font-mono uppercase text-blue-600 font-semibold tracking-wider">
@@ -58,7 +57,6 @@ const StockInModal = ({ isOpen, onClose, part, onSuccess }) => {
           </div>
         </div>
 
-        {/* Quantity Input */}
         <div>
           <Input
             label="Stock-In Quantity (Units)"
@@ -72,7 +70,6 @@ const StockInModal = ({ isOpen, onClose, part, onSuccess }) => {
           />
         </div>
 
-        {/* Projected New Stock Summary */}
         {Number(quantity) > 0 && (
           <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between text-xs text-emerald-900">
             <span className="font-medium flex items-center gap-1.5">
@@ -82,7 +79,6 @@ const StockInModal = ({ isOpen, onClose, part, onSuccess }) => {
           </div>
         )}
 
-        {/* Action Controls */}
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
           <Button type="button" variant="outline" size="sm" onClick={onClose} disabled={loading}>
             Cancel

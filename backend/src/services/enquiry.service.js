@@ -4,9 +4,6 @@ const AppError = require('../middleware/error.middleware').AppError;
 const { HTTP_STATUS, ERROR_CODES, ROLES } = require('../utils/constants');
 const notificationService = require('./notification.service');
 
-/**
- * Helper to format Enquiry response payload.
- */
 const formatEnquiry = (enquiry) => {
   return {
     id: enquiry.id,
@@ -49,14 +46,9 @@ const formatEnquiry = (enquiry) => {
   };
 };
 
-/**
- * Customer creates a new enquiry.
- * customerId is strictly derived from authenticated JWT.
- */
 const createEnquiry = async (data, customerId) => {
   const { subject, message, mobileId, partId } = data;
 
-  // Validate referenced Mobile if provided
   if (mobileId) {
     const mobile = await prisma.mobile.findUnique({ where: { id: mobileId } });
     if (!mobile) {
@@ -64,7 +56,6 @@ const createEnquiry = async (data, customerId) => {
     }
   }
 
-  // Validate referenced Part if provided
   if (partId) {
     const part = await prisma.part.findUnique({ where: { id: partId } });
     if (!part) {
@@ -88,7 +79,6 @@ const createEnquiry = async (data, customerId) => {
     },
   });
 
-  // Trigger Notifications (Failure Isolated)
   notificationService.createNotification({
     userId: customerId,
     type: 'ENQUIRY_CREATED',
@@ -117,9 +107,6 @@ const createEnquiry = async (data, customerId) => {
   return formatEnquiry(enquiry);
 };
 
-/**
- * Customer fetches their own enquiry list.
- */
 const getCustomerEnquiries = async (customerId, query = {}) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
 
@@ -157,10 +144,6 @@ const getCustomerEnquiries = async (customerId, query = {}) => {
   };
 };
 
-/**
- * Get single enquiry details.
- * Customer can ONLY view their own enquiry. Super Admin can view any enquiry.
- */
 const getEnquiryById = async (enquiryId, user) => {
   const enquiry = await prisma.enquiry.findUnique({
     where: { id: enquiryId },
@@ -175,7 +158,6 @@ const getEnquiryById = async (enquiryId, user) => {
     throw new AppError('Enquiry not found', HTTP_STATUS.NOT_FOUND, ERROR_CODES.ENQUIRY_NOT_FOUND);
   }
 
-  // Ownership Check for Customer
   if (user.role !== ROLES.SUPER_ADMIN && enquiry.customerId !== user.userId) {
     throw new AppError('Enquiry not found', HTTP_STATUS.NOT_FOUND, ERROR_CODES.ENQUIRY_NOT_FOUND);
   }
@@ -183,10 +165,6 @@ const getEnquiryById = async (enquiryId, user) => {
   return formatEnquiry(enquiry);
 };
 
-/**
- * Customer cancels their own enquiry.
- * Only allowed for NEW or IN_PROGRESS status.
- */
 const cancelEnquiry = async (enquiryId, customerId) => {
   const enquiry = await prisma.enquiry.findUnique({ where: { id: enquiryId } });
 
@@ -223,9 +201,6 @@ const cancelEnquiry = async (enquiryId, customerId) => {
   return formatEnquiry(updated);
 };
 
-/**
- * Super Admin lists all enquiries with search, filtering, sorting, and pagination.
- */
 const getAdminEnquiries = async (query = {}) => {
   const { page, limit, skip } = parsePagination(query.page, query.limit);
   const search = query.search?.trim();
@@ -257,7 +232,6 @@ const getAdminEnquiries = async (query = {}) => {
     ];
   }
 
-  // Parse sorting
   let orderBy = { createdAt: 'desc' };
   if (query.sort === 'oldest' || query.sortOrder?.toLowerCase() === 'asc') {
     orderBy = { createdAt: 'asc' };
@@ -289,9 +263,6 @@ const getAdminEnquiries = async (query = {}) => {
   };
 };
 
-/**
- * Super Admin submits a response to an enquiry.
- */
 const respondToEnquiry = async (enquiryId, responseText, adminId) => {
   const enquiry = await prisma.enquiry.findUnique({ where: { id: enquiryId } });
 
@@ -322,7 +293,6 @@ const respondToEnquiry = async (enquiryId, responseText, adminId) => {
     },
   });
 
-  // Trigger Notification for Customer (Failure Isolated)
   notificationService.createNotification({
     userId: updated.customerId,
     type: 'ENQUIRY_RESPONDED',
@@ -337,9 +307,6 @@ const respondToEnquiry = async (enquiryId, responseText, adminId) => {
   return formatEnquiry(updated);
 };
 
-/**
- * Super Admin updates enquiry status with strict lifecycle transition rules.
- */
 const updateEnquiryStatus = async (enquiryId, newStatus) => {
   const enquiry = await prisma.enquiry.findUnique({ where: { id: enquiryId } });
 
@@ -353,7 +320,6 @@ const updateEnquiryStatus = async (enquiryId, newStatus) => {
     return formatEnquiry(enquiry);
   }
 
-  // Finalized states check
   if (currentStatus === 'RESOLVED') {
     throw new AppError('Cannot modify status of a resolved enquiry', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.ENQUIRY_ALREADY_RESOLVED);
   }
@@ -362,7 +328,6 @@ const updateEnquiryStatus = async (enquiryId, newStatus) => {
     throw new AppError('Cannot modify status of a cancelled enquiry', HTTP_STATUS.BAD_REQUEST, ERROR_CODES.ENQUIRY_ALREADY_CANCELLED);
   }
 
-  // Transition validation map
   const allowedTransitions = {
     NEW: ['IN_PROGRESS', 'CANCELLED'],
     IN_PROGRESS: ['RESPONDED', 'CANCELLED'],

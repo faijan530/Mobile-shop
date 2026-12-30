@@ -1,6 +1,3 @@
-/**
- * Service Request Status Update Email Template
- */
 const getRequestStatusTemplate = ({ userName, requestSubject, itemName, newStatus, adminNotes }) => {
   const statusColors = {
     CONFIRMED: { bg: '#ecfdf5', border: '#a7f3d0', text: '#047857', label: 'CONFIRMED' },

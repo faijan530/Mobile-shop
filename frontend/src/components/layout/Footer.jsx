@@ -8,7 +8,7 @@ const Footer = () => {
     <footer className="bg-[#0a192f] text-slate-400 text-xs mt-auto border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-8 mb-12">
-          {/* Brand Col (5 cols) */}
+
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5 text-white font-bold text-base">
               <div className="w-10 h-10 rounded-full border border-slate-700 overflow-hidden flex items-center justify-center bg-slate-900 shrink-0">
@@ -28,9 +28,8 @@ const Footer = () => {
               Your one-stop destination for mobile phones, genuine spare parts and expert service.
             </p>
 
-            {/* Social Media Links */}
             <div className="flex items-center gap-2 pt-1 text-white">
-              {/* Facebook */}
+
               <a
                 href="https://www.facebook.com/share/1CWgv1CFd5/?mibextid=wwXIfr"
                 target="_blank"
@@ -44,7 +43,6 @@ const Footer = () => {
                 </svg>
               </a>
 
-              {/* Instagram */}
               <a
                 href="https://www.instagram.com/armanmobileservicecenter?stkn=ZnY1NmQweXRrNnlx&utm_source=qr"
                 target="_blank"
@@ -58,7 +56,6 @@ const Footer = () => {
                 </svg>
               </a>
 
-              {/* YouTube */}
               <a
                 href="https://youtube.com/@armanmobileservicecentre?si=M4UtHNkvPPAPDyA6"
                 target="_blank"
@@ -72,7 +69,6 @@ const Footer = () => {
                 </svg>
               </a>
 
-              {/* WhatsApp */}
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
@@ -86,7 +82,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider">Quick Links</h4>
             <ul className="space-y-2 text-xs">
@@ -113,7 +108,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Customer Area (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider">Customer</h4>
             <ul className="space-y-2 text-xs">
@@ -140,7 +134,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact Us (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-white font-bold text-xs uppercase tracking-wider">Contact Us</h4>
             <div className="space-y-2 text-xs">
@@ -160,7 +153,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
           <p>© {new Date().getFullYear()} Armaan Mobile Service Centre. All rights reserved.</p>
           <div className="flex items-center gap-4">

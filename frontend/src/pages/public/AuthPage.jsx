@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import apiClient from '../../services/api';
 
-const AuthPlaceholder = () => {
+const AuthPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -63,7 +63,6 @@ const AuthPlaceholder = () => {
 
     try {
       if (isLogin) {
-        // Issue HTTP POST to Backend /auth/login
         const trimmedIdentifier = emailOrMobile.trim();
         const res = await apiClient.post('/auth/login', {
           emailOrMobile: trimmedIdentifier,
@@ -80,7 +79,6 @@ const AuthPlaceholder = () => {
           navigate('/customer');
         }
       } else {
-        // Issue HTTP POST to Backend /auth/register (Enforces CUSTOMER role)
         const isEmail = emailOrMobile.includes('@');
         const payload = {
           name: name.trim(),
@@ -102,7 +100,6 @@ const AuthPlaceholder = () => {
     }
   };
 
-  // Feature items for the left panel
   const loginFeatures = [
     { icon: ClipboardList, text: 'Track your service status' },
     { icon: Settings, text: 'Manage your profile' },
@@ -130,29 +127,27 @@ const AuthPlaceholder = () => {
       {toastMsg && <Toast type={toastMsg.type} message={toastMsg.text} onClose={() => setToastMsg(null)} />}
 
       <div className="w-full max-w-5xl mx-auto py-6 sm:py-8 lg:py-10 px-2 sm:px-4">
-        {/* Main Auth Card */}
+
         <div className="bg-white rounded-2xl sm:rounded-3xl shadow-lg border border-slate-200/60 overflow-hidden">
           <div className="flex flex-col lg:flex-row min-h-[520px]">
 
-            {/* ====== LEFT PANEL — Branding + Features ====== */}
             <div
               className="relative lg:w-[45%] flex flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-hidden"
               style={{
                 background: 'linear-gradient(135deg, #0a2463 0%, #1e3a8a 35%, #1d4ed8 70%, #3b82f6 100%)',
               }}
             >
-              {/* Decorative circles */}
+
               <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #60a5fa, transparent)' }} />
               <div className="absolute -bottom-20 -left-20 w-56 h-56 rounded-full opacity-8" style={{ background: 'radial-gradient(circle, #93c5fd, transparent)' }} />
               <div className="absolute top-1/2 right-0 w-32 h-32 rounded-full opacity-5" style={{ background: 'radial-gradient(circle, #dbeafe, transparent)' }} />
 
               <div className="relative z-10">
-                {/* Badge */}
+
                 <span className="inline-block px-4 py-1.5 bg-white/15 backdrop-blur-sm text-white text-xs font-semibold rounded-full border border-white/20 mb-5">
                   {isLogin ? '✨ Welcome Back' : '🎉 Join Our Community'}
                 </span>
 
-                {/* Heading */}
                 <h1 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-extrabold text-white leading-tight tracking-tight mb-3">
                   {isLogin ? (
                     <>Sign In to<br />Your Account</>
@@ -161,14 +156,12 @@ const AuthPlaceholder = () => {
                   )}
                 </h1>
 
-                {/* Subtitle */}
                 <p className="text-blue-200 text-sm leading-relaxed mb-6 max-w-xs">
                   {isLogin
                     ? 'Access your service requests, orders and exclusive offers.'
                     : 'Get easy access to mobiles, spare parts and expert service support.'}
                 </p>
 
-                {/* Feature list */}
                 <div className="space-y-3">
                   {features.map((feat, idx) => (
                     <div key={idx} className="flex items-center gap-3 group">
@@ -181,24 +174,23 @@ const AuthPlaceholder = () => {
                 </div>
               </div>
 
-              {/* Phone illustration (SVG) */}
               <div className="relative z-10 mt-8 flex justify-center lg:justify-start">
                 <div className="relative">
-                  {/* Phone body */}
+
                   <svg width="140" height="200" viewBox="0 0 140 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-2xl opacity-90">
                     <rect x="10" y="5" width="120" height="190" rx="20" fill="url(#phoneGrad)" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5"/>
                     <rect x="18" y="25" width="104" height="150" rx="4" fill="rgba(255,255,255,0.08)"/>
-                    {/* Notch */}
+
                     <rect x="45" y="10" width="50" height="8" rx="4" fill="rgba(255,255,255,0.15)"/>
-                    {/* Camera */}
+
                     <circle cx="70" cy="14" r="3" fill="rgba(255,255,255,0.25)"/>
-                    {/* Home indicator */}
+
                     <rect x="50" y="183" width="40" height="4" rx="2" fill="rgba(255,255,255,0.2)"/>
-                    {/* Screen content lines */}
+
                     <rect x="30" y="50" width="60" height="4" rx="2" fill="rgba(255,255,255,0.15)"/>
                     <rect x="30" y="62" width="80" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
                     <rect x="30" y="72" width="50" height="3" rx="1.5" fill="rgba(255,255,255,0.1)"/>
-                    {/* App icons grid */}
+
                     <rect x="30" y="90" width="20" height="20" rx="5" fill="rgba(255,255,255,0.12)"/>
                     <rect x="60" y="90" width="20" height="20" rx="5" fill="rgba(255,255,255,0.12)"/>
                     <rect x="90" y="90" width="20" height="20" rx="5" fill="rgba(255,255,255,0.12)"/>
@@ -213,12 +205,10 @@ const AuthPlaceholder = () => {
                     </defs>
                   </svg>
 
-                  {/* Decorative glow */}
                   <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-24 h-8 rounded-full bg-blue-400/20 blur-xl" />
                 </div>
               </div>
 
-              {/* Tagline at bottom */}
               <div className="relative z-10 mt-4 hidden lg:block">
                 <p className="text-blue-300/70 text-xs italic font-medium">
                   {isLogin ? '"Service You Can Trust"' : '"Your Mobile Partner, Always!"'}
@@ -226,9 +216,8 @@ const AuthPlaceholder = () => {
               </div>
             </div>
 
-            {/* ====== RIGHT PANEL — Form ====== */}
             <div className="flex-1 flex flex-col justify-center p-6 sm:p-8 lg:p-10 xl:p-12">
-              {/* Heading */}
+
               <div className="mb-6">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
                   {isLogin ? 'Welcome Back' : 'Create Customer Account'}
@@ -240,7 +229,6 @@ const AuthPlaceholder = () => {
                 </p>
               </div>
 
-              {/* Error message */}
               {errorMsg && (
                 <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200/80 text-rose-700 text-xs font-medium rounded-xl flex items-start gap-2">
                   <svg className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -250,9 +238,8 @@ const AuthPlaceholder = () => {
                 </div>
               )}
 
-              {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Full Name (Register only) */}
+
                 {!isLogin && (
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-1.5">
@@ -274,7 +261,6 @@ const AuthPlaceholder = () => {
                   </div>
                 )}
 
-                {/* Email or Mobile Number */}
                 <div>
                   <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                     Email or Mobile Number <span className="text-red-500">*</span>
@@ -294,7 +280,6 @@ const AuthPlaceholder = () => {
                   </div>
                 </div>
 
-                {/* Password */}
                 <div>
                   <label className="block text-sm font-semibold text-slate-700 mb-1.5">
                     Password <span className="text-red-500">*</span>
@@ -322,7 +307,6 @@ const AuthPlaceholder = () => {
                   </div>
                 </div>
 
-                {/* Confirm Password (Register only) */}
                 {!isLogin && (
                   <div>
                     <label className="block text-sm font-semibold text-slate-700 mb-1.5">
@@ -352,7 +336,6 @@ const AuthPlaceholder = () => {
                   </div>
                 )}
 
-                {/* Remember Me / Forgot Password (Login) OR Terms Checkbox (Register) */}
                 {isLogin ? (
                   <div className="flex items-center justify-between pt-0.5">
                     <label className="flex items-center gap-2 cursor-pointer group">
@@ -410,7 +393,6 @@ const AuthPlaceholder = () => {
                   </label>
                 )}
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   disabled={loading}
@@ -435,7 +417,6 @@ const AuthPlaceholder = () => {
                 </button>
               </form>
 
-              {/* Switch Auth Mode */}
               <div className="mt-6 text-center text-sm text-slate-500">
                 {isLogin ? (
                   <p>
@@ -478,4 +459,4 @@ const AuthPlaceholder = () => {
   );
 };
 
-export default AuthPlaceholder;
+export default AuthPage;

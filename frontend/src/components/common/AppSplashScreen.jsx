@@ -3,18 +3,15 @@ import msCentreLogo from '../../assets/images/ms-centre-logo.jpeg';
 
 const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
   const [minTimeElapsed, setMinTimeElapsed] = useState(false);
-  const [loadingPhase, setLoadingPhase] = useState('initial'); // 'initial', 'getting_ready', 'slow_startup'
+  const [loadingPhase, setLoadingPhase] = useState('initial');
   const [isFadingOut, setIsFadingOut] = useState(false);
 
-  // Timers for 1000ms minimum duration & progressive loading messaging
   useEffect(() => {
-    // Minimum 1000ms display timer
     const minTimer = setTimeout(() => {
       setMinTimeElapsed(true);
       setLoadingPhase('getting_ready');
     }, 1000);
 
-    // 3500ms progressive informational timer
     const slowTimer = setTimeout(() => {
       setLoadingPhase('slow_startup');
     }, 3500);
@@ -25,7 +22,6 @@ const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
     };
   }, []);
 
-  // Trigger smooth fade-out ONLY when BOTH minimum 1000ms has elapsed AND app readiness is true
   useEffect(() => {
     if (minTimeElapsed && isAppReady && !isFadingOut) {
       setIsFadingOut(true);
@@ -36,7 +32,6 @@ const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
     }
   }, [minTimeElapsed, isAppReady, isFadingOut, onFinish]);
 
-  // Progressive informational status message
   const getStatusMessage = () => {
     if (loadingPhase === 'slow_startup') {
       return 'Taking a little longer than usual...';
@@ -56,7 +51,7 @@ const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
       }`}
     >
       <div className="flex flex-col items-center justify-center max-w-xs px-6 text-center">
-        {/* Brand Logo Container */}
+
         <div className="relative mb-5">
           <div className="absolute -inset-1 rounded-full bg-blue-500/20 blur-md"></div>
           <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full border-2 border-white shadow-xl shadow-slate-200/90 overflow-hidden bg-slate-900 flex items-center justify-center">
@@ -68,7 +63,6 @@ const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
           </div>
         </div>
 
-        {/* Brand Typography */}
         <div className="space-y-1 mb-8">
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
             Armaan Mobile
@@ -78,7 +72,6 @@ const AppSplashScreen = ({ isAppReady = true, onFinish }) => {
           </p>
         </div>
 
-        {/* Progressive Loading Line & Status Message */}
         <div className="flex flex-col items-center space-y-3">
           <div className="w-36 sm:w-44 h-1.5 bg-slate-200/80 rounded-full overflow-hidden relative shadow-inner">
             <div className="h-full bg-blue-600 rounded-full animate-pulse w-full transition-all duration-300" />

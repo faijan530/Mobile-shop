@@ -22,23 +22,20 @@ const HeroSection = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const sectionRef = useRef(null);
 
-  // Trigger entry animations on mount
   useEffect(() => {
     const t = requestAnimationFrame(() => setLoaded(true));
     return () => cancelAnimationFrame(t);
   }, []);
 
-  // Subtle parallax on mouse move (desktop only)
   const handleMouseMove = useCallback((e) => {
-    if (window.innerWidth < 1024) return; // disable on mobile/tablet
+    if (window.innerWidth < 1024) return;
     const rect = sectionRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;  // -1 to 1
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     setMousePos({ x, y });
   }, []);
 
-  // Parallax transform helpers
   const parallax = (depth) => ({
     transform: `translate(${mousePos.x * depth}px, ${mousePos.y * depth}px)`,
     transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -50,7 +47,7 @@ const HeroSection = () => {
       onMouseMove={handleMouseMove}
       className="relative rounded-3xl overflow-hidden shadow-xl shadow-blue-500/5 bg-gradient-to-br from-[#dbeafe]/90 via-[#e0f2fe]/95 to-[#f0f7ff] text-slate-900 border border-blue-200/70"
     >
-      {/* Ambient Floating 3D Orbs / Glow Spheres in background */}
+
       <div
         className="absolute -top-24 -left-24 w-80 h-80 bg-blue-400/25 rounded-full blur-3xl pointer-events-none anim-glow-pulse"
         style={parallax(2)}
@@ -63,7 +60,6 @@ const HeroSection = () => {
         className="absolute bottom-4 left-1/3 w-64 h-64 bg-indigo-300/20 rounded-full blur-2xl pointer-events-none anim-glow-pulse anim-delay-1000"
       />
 
-      {/* Subtle floating 3D glass bubbles */}
       <div
         className="hidden md:block absolute top-8 left-8 w-12 h-12 rounded-full bg-white/40 backdrop-blur-md border border-white/60 shadow-inner anim-float"
         style={parallax(4)}
@@ -79,9 +75,9 @@ const HeroSection = () => {
 
       <div className="relative z-10 px-6 sm:px-10 lg:px-12 py-10 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-          {/* Left Column: Headline, Description & Trust Strip */}
+
           <div className="lg:col-span-7 space-y-6 max-w-2xl">
-            {/* Pill Badge — stagger: 100ms */}
+
             <div
               className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-blue-200/80 text-xs font-bold text-blue-900 shadow-xs
                 ${loaded ? 'anim-fade-up anim-delay-100' : 'opacity-0'}`}
@@ -92,7 +88,6 @@ const HeroSection = () => {
               <span>Certified Mobile Service Centre</span>
             </div>
 
-            {/* Main Headline — stagger: 200ms */}
             <h1
               className={`text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight leading-[1.12] text-slate-900
                 ${loaded ? 'anim-fade-up anim-delay-200' : 'opacity-0'}`}
@@ -103,7 +98,6 @@ const HeroSection = () => {
               </span>
             </h1>
 
-            {/* Description — stagger: 300ms */}
             <p
               className={`text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-xl
                 ${loaded ? 'anim-fade-up anim-delay-300' : 'opacity-0'}`}
@@ -111,7 +105,6 @@ const HeroSection = () => {
               Explore genuine smartphones, quality spare parts and expert mobile services — all in one place.
             </p>
 
-            {/* Action Buttons — stagger: 400ms */}
             <div
               className={`flex flex-wrap items-center gap-3.5 pt-2
                 ${loaded ? 'anim-fade-up anim-delay-400' : 'opacity-0'}`}
@@ -132,7 +125,6 @@ const HeroSection = () => {
               </Link>
             </div>
 
-            {/* Trust Strip Items in Hero — stagger: 500–700ms */}
             <div className="pt-6 border-t border-blue-200/60 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
               {[
                 { icon: PhoneCall, label: 'Free Consultation', subtext: 'For all devices', color: 'text-blue-600', bg: 'bg-blue-100/80' },
@@ -158,13 +150,12 @@ const HeroSection = () => {
             </div>
           </div>
 
-          {/* Right Column: 3D Smartphone Podium Visual & Floating Badges */}
           <div
             className={`lg:col-span-5 relative flex items-center justify-center pt-6 lg:pt-0
               ${loaded ? 'anim-scale-in anim-delay-300' : 'opacity-0'}`}
           >
             <div className="relative w-full max-w-md lg:max-w-none" style={parallax(4)}>
-              {/* Product Showcase Visual with Neon Glow */}
+
               <div className="relative rounded-3xl overflow-hidden border border-white/60 shadow-2xl bg-white/40 backdrop-blur-md anim-float">
                 <img
                   src={heroShowcaseImg}
@@ -174,7 +165,6 @@ const HeroSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Floating Badge 1: 500+ Products (Top Left) */}
               <div
                 className={`absolute -top-3 -left-3 sm:-top-4 sm:-left-4 bg-white/95 backdrop-blur-md text-slate-900 px-3.5 py-2 rounded-2xl shadow-xl border border-white/90 flex items-center gap-2.5 anim-float-sm
                   ${loaded ? 'anim-fade-up anim-delay-600' : 'opacity-0'}`}
@@ -189,7 +179,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Floating Badge 2: Original Parts Guaranteed (Mid Left) */}
               <div
                 className={`hidden sm:flex absolute top-1/2 -left-5 -translate-y-1/2 bg-white/95 backdrop-blur-md text-slate-900 px-3.5 py-2 rounded-2xl shadow-xl border border-white/90 items-center gap-2.5 anim-float
                   ${loaded ? 'anim-fade-up anim-delay-700' : 'opacity-0'}`}
@@ -204,7 +193,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Floating Badge 3: Expert Service (Top Right) */}
               <div
                 className={`absolute -top-3 -right-3 sm:-top-4 sm:-right-4 bg-white/95 backdrop-blur-md text-slate-900 px-3.5 py-2 rounded-2xl shadow-xl border border-white/90 flex items-center gap-2.5 anim-float-lg
                   ${loaded ? 'anim-fade-up anim-delay-500' : 'opacity-0'}`}
@@ -219,7 +207,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Floating Badge 4: Quick Turnaround (Mid Right) */}
               <div
                 className={`hidden sm:flex absolute top-1/2 -right-5 -translate-y-1/2 bg-white/95 backdrop-blur-md text-slate-900 px-3.5 py-2 rounded-2xl shadow-xl border border-white/90 items-center gap-2.5 anim-float-sm
                   ${loaded ? 'anim-fade-up anim-delay-800' : 'opacity-0'}`}
@@ -234,7 +221,6 @@ const HeroSection = () => {
                 </div>
               </div>
 
-              {/* Bottom Script Accent & Carousel Controls */}
               <div
                 className={`absolute -bottom-4 right-4 flex items-center gap-3
                   ${loaded ? 'anim-fade-in anim-delay-800' : 'opacity-0'}`}
@@ -243,7 +229,6 @@ const HeroSection = () => {
                   Keep Your World Connected
                 </span>
 
-                {/* Micro Carousel Nav Arrows */}
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => setActiveSlide((prev) => (prev > 0 ? prev - 1 : 2))}

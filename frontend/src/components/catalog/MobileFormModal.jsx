@@ -18,7 +18,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState('');
 
-  // Image CRUD State for Edit Mode
   const [existingImages, setExistingImages] = useState([]);
   const [loadingImages, setLoadingImages] = useState(false);
   const [confirmDeleteImage, setConfirmDeleteImage] = useState(null);
@@ -26,14 +25,12 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
   const [isAddingNewImage, setIsAddingNewImage] = useState(false);
   const [replacingImageId, setReplacingImageId] = useState(null);
 
-  // Inline Brand Creation State
   const [isAddBrandModalOpen, setIsAddBrandModalOpen] = useState(false);
   const [newBrandName, setNewBrandName] = useState('');
   const [newBrandLogoUrl, setNewBrandLogoUrl] = useState('');
   const [isCreatingBrand, setIsCreatingBrand] = useState(false);
   const [addBrandError, setAddBrandError] = useState('');
 
-  // Form Fields
   const [formData, setFormData] = useState({
     brandId: '',
     name: '',
@@ -389,7 +386,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             </div>
           )}
 
-          {/* Section 1: Basic Information */}
           <div className="bg-slate-50/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200/60 pb-2.5">
               <div className="flex items-center gap-2">
@@ -446,7 +442,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
               />
             </div>
 
-            {/* Primary Image Upload (Create Mode) */}
             {!isEditMode && (
               <div className="pt-2 border-t border-slate-200/60">
                 <label className="block text-xs font-semibold text-slate-700 mb-2">
@@ -495,7 +490,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             )}
           </div>
 
-          {/* Edit Mode Product Gallery Management */}
           {isEditMode && (
             <div className="bg-slate-50/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
               <div className="flex items-center justify-between border-b border-slate-200/60 pb-2.5">
@@ -612,7 +606,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             </div>
           )}
 
-          {/* Section 2: Pricing & Status */}
           <div className="bg-slate-50/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
             <div className="flex items-center gap-2 border-b border-slate-200/60 pb-2.5">
               <span className="w-2 h-2 rounded-full bg-emerald-600" />
@@ -667,7 +660,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             </div>
           </div>
 
-          {/* Section 3: Hardware Specifications */}
           <div className="bg-slate-50/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
             <div className="flex items-center gap-2 border-b border-slate-200/60 pb-2.5">
               <span className="w-2 h-2 rounded-full bg-purple-600" />
@@ -743,7 +735,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             </div>
           </div>
 
-          {/* Section 4: Description */}
           <div className="bg-slate-50/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-2">
             <label className="text-xs font-bold uppercase tracking-wider text-slate-800 block">
               Product Description
@@ -758,7 +749,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
             />
           </div>
 
-          {/* Form Actions (Sticky / Bottom Bar) */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
             <Button variant="outline" size="sm" type="button" onClick={onClose} className="rounded-xl px-4 py-2">
               Cancel
@@ -779,7 +769,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
         </form>
       </Modal>
 
-      {/* Delete Mobile Image Confirmation Modal */}
       <Modal
         isOpen={Boolean(confirmDeleteImage)}
         onClose={() => setConfirmDeleteImage(null)}
@@ -814,7 +803,6 @@ const MobileFormModal = ({ isOpen, onClose, mobileToEdit = null, mobile = null, 
         </div>
       </Modal>
 
-      {/* Inline Brand Creation Dialog */}
       <Modal
         isOpen={isAddBrandModalOpen}
         onClose={() => setIsAddBrandModalOpen(false)}

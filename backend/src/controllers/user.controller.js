@@ -2,10 +2,6 @@ const userService = require('../services/user.service');
 const { sendSuccess, sendPaginated } = require('../utils/response');
 const { HTTP_STATUS } = require('../utils/constants');
 
-/**
- * Logout Controller
- * Endpoint: POST /api/v1/auth/logout
- */
 const logout = async (req, res, next) => {
   try {
     return sendSuccess(res, 'Logout successful', {}, HTTP_STATUS.OK);
@@ -14,10 +10,6 @@ const logout = async (req, res, next) => {
   }
 };
 
-/**
- * Forgot Password Controller
- * Endpoint: POST /api/v1/auth/forgot-password
- */
 const forgotPassword = async (req, res, next) => {
   try {
     const identifier = req.body.identifier || req.body.email;
@@ -28,10 +20,6 @@ const forgotPassword = async (req, res, next) => {
   }
 };
 
-/**
- * Reset Password Controller
- * Endpoint: POST /api/v1/auth/reset-password
- */
 const resetPassword = async (req, res, next) => {
   try {
     const result = await userService.resetPassword(req.body);
@@ -41,10 +29,6 @@ const resetPassword = async (req, res, next) => {
   }
 };
 
-/**
- * Change Password Controller
- * Endpoint: PATCH /api/v1/users/change-password
- */
 const changePassword = async (req, res, next) => {
   try {
     const result = await userService.changePassword(req.user.userId, req.body);
@@ -54,10 +38,6 @@ const changePassword = async (req, res, next) => {
   }
 };
 
-/**
- * Get Profile Controller
- * Endpoint: GET /api/v1/users/profile
- */
 const getProfile = async (req, res, next) => {
   try {
     const user = await userService.getUserProfile(req.user.userId);
@@ -67,10 +47,6 @@ const getProfile = async (req, res, next) => {
   }
 };
 
-/**
- * Update Profile Controller
- * Endpoint: PATCH /api/v1/users/profile
- */
 const updateProfile = async (req, res, next) => {
   try {
     const user = await userService.updateUserProfile(req.user.userId, req.body);
@@ -80,10 +56,6 @@ const updateProfile = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin: List Users Controller
- * Endpoint: GET /api/v1/admin/users
- */
 const getAdminUsers = async (req, res, next) => {
   try {
     const { users, pagination } = await userService.getAdminUsers(req.query);
@@ -93,10 +65,6 @@ const getAdminUsers = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin: Get User Details Controller
- * Endpoint: GET /api/v1/admin/users/:id
- */
 const getAdminUserById = async (req, res, next) => {
   try {
     const user = await userService.getAdminUserById(req.params.id);
@@ -106,10 +74,6 @@ const getAdminUserById = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin: Update User Controller
- * Endpoint: PATCH /api/v1/admin/users/:id
- */
 const adminUpdateUser = async (req, res, next) => {
   try {
     const user = await userService.adminUpdateUser(req.params.id, req.body);
@@ -119,10 +83,6 @@ const adminUpdateUser = async (req, res, next) => {
   }
 };
 
-/**
- * Super Admin: Update User Status Controller
- * Endpoint: PATCH /api/v1/admin/users/:id/status
- */
 const adminUpdateUserStatus = async (req, res, next) => {
   try {
     const user = await userService.adminUpdateUserStatus(req.params.id, req.body);
@@ -132,10 +92,6 @@ const adminUpdateUserStatus = async (req, res, next) => {
   }
 };
 
-/**
- * DPDP Act Compliance: Export User Personal Data
- * Endpoint: GET /api/v1/users/export-data
- */
 const exportUserData = async (req, res, next) => {
   try {
     const data = await userService.exportUserData(req.user.userId);
@@ -145,10 +101,6 @@ const exportUserData = async (req, res, next) => {
   }
 };
 
-/**
- * DPDP Act Compliance: Withdraw Consent
- * Endpoint: POST /api/v1/users/withdraw-consent
- */
 const withdrawConsent = async (req, res, next) => {
   try {
     const result = await userService.withdrawConsent(req.user.userId, req.body || {});
@@ -158,10 +110,6 @@ const withdrawConsent = async (req, res, next) => {
   }
 };
 
-/**
- * DPDP Act Compliance: Request Data Erasure
- * Endpoint: POST /api/v1/users/request-erasure
- */
 const requestDataErasure = async (req, res, next) => {
   try {
     const result = await userService.requestDataErasure(req.user.userId, req.body || {});

@@ -43,14 +43,12 @@ const AdminMobileList = () => {
   const queryClient = useQueryClient();
   const { socket } = useSocket();
 
-  // Filters & Pagination
   const [searchTerm, setSearchTerm] = useState('');
   const debouncedSearchTerm = useDebounce(searchTerm, 350);
 
   const [statusFilter, setStatusFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Modal Control States
   const [isMobileFormOpen, setIsMobileFormOpen] = useState(false);
   const [mobileToEdit, setMobileToEdit] = useState(null);
 
@@ -62,7 +60,6 @@ const AdminMobileList = () => {
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [selectedMobileForStatus, setSelectedMobileForStatus] = useState(null);
 
-  // Realtime Socket listener for Admin Mobile List synchronization
   React.useEffect(() => {
     if (!socket) return;
 
@@ -81,7 +78,6 @@ const AdminMobileList = () => {
     };
   }, [socket, queryClient]);
 
-  // React Query: Admin Mobile List
   const adminMobileQueryParams = {
     page: currentPage,
     limit: 10,
@@ -118,7 +114,7 @@ const AdminMobileList = () => {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        {/* Header Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
           <div>
             <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -155,9 +151,8 @@ const AdminMobileList = () => {
           </div>
         </div>
 
-        {/* Filter & Control Bar */}
         <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row gap-3 items-center justify-between">
-          {/* Search Box */}
+
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -172,7 +167,6 @@ const AdminMobileList = () => {
             />
           </div>
 
-          {/* Status Dropdown Filter */}
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Sliders className="w-4 h-4 text-slate-400 hidden sm:inline" />
             <select
@@ -191,7 +185,6 @@ const AdminMobileList = () => {
           </div>
         </div>
 
-        {/* Listings Data Table */}
         <Card>
           <CardBody className="p-0 overflow-hidden">
             {isLoading ? (
@@ -242,7 +235,7 @@ const AdminMobileList = () => {
                       const primaryImg = getImageUrl(rawPrimaryImg);
                       return (
                         <tr key={m.id} className="hover:bg-slate-50/60 transition-colors">
-                          {/* Thumbnail & Title */}
+
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 bg-slate-50 rounded-lg border border-slate-200 flex items-center justify-center p-0.5 flex-shrink-0 overflow-hidden">
@@ -261,17 +254,14 @@ const AdminMobileList = () => {
                             </div>
                           </td>
 
-                          {/* Brand */}
                           <td className="py-3 px-4 font-semibold text-slate-700">
                             {m.brand?.name || '-'}
                           </td>
 
-                          {/* Regular Price */}
                           <td className="py-3 px-4 font-bold text-slate-900">
                             {formatCurrency(m.price)}
                           </td>
 
-                          {/* Selling Price */}
                           <td className="py-3 px-4">
                             {m.sellingPrice !== null && m.sellingPrice !== undefined ? (
                               <span className="font-extrabold text-blue-600">{formatCurrency(m.sellingPrice)}</span>
@@ -280,7 +270,6 @@ const AdminMobileList = () => {
                             )}
                           </td>
 
-                          {/* Featured Toggle Button */}
                           <td className="py-3 px-4">
                             <button
                               onClick={() => handleToggleFeatured(m)}
@@ -295,12 +284,10 @@ const AdminMobileList = () => {
                             </button>
                           </td>
 
-                          {/* Status Badge */}
                           <td className="py-3 px-4">
                             <MobileStatusBadge status={m.status} />
                           </td>
 
-                          {/* Actions */}
                           <td className="py-3 px-4 text-right">
                             <div className="flex items-center justify-end gap-1">
                               <Link
@@ -352,7 +339,6 @@ const AdminMobileList = () => {
           </CardBody>
         </Card>
 
-        {/* Pagination Bar */}
         {!isLoading && mobiles.length > 0 && (
           <div className="bg-white rounded-xl border border-slate-200 p-3 shadow-xs">
             <Pagination
@@ -366,7 +352,6 @@ const AdminMobileList = () => {
         )}
       </div>
 
-      {/* Modals */}
       {isMobileFormOpen && (
         <MobileFormModal
           isOpen={isMobileFormOpen}

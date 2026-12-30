@@ -1,7 +1,3 @@
-/**
- * Utility helper to format image URLs safely.
- * Prepends backend origin to relative /uploads paths if needed.
- */
 export const getImageUrl = (url) => {
   if (!url) return '';
   if (typeof url === 'string' && url.startsWith('/uploads')) {

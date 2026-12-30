@@ -52,7 +52,6 @@ const AdminRequestList = () => {
   const [statusFilter, setStatusFilter] = useState(initialStatus);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Synchronize statusFilter with URL searchParams if URL changes
   useEffect(() => {
     const urlStatus = searchParams.get('status') || '';
     if (urlStatus !== statusFilter) {
@@ -61,22 +60,18 @@ const AdminRequestList = () => {
     }
   }, [searchParams]);
 
-  // Selected request details modal state
   const [selectedRequest, setSelectedRequest] = useState(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const [isActionLoading, setIsActionLoading] = useState(false);
   const [actionError, setActionError] = useState('');
   const [actionSuccessMsg, setActionSuccessMsg] = useState('');
 
-  // Cancel Reason input state
   const [cancelReason, setCancelReason] = useState('');
   const [showCancelReasonInput, setShowCancelReasonInput] = useState(false);
 
-  // Reject Reason input state
   const [rejectReason, setRejectReason] = useState('');
   const [showRejectReasonInput, setShowRejectReasonInput] = useState(false);
 
-  // React Query: Admin Requests List
   const adminReqQueryParams = {
     page: currentPage,
     limit: 10,
@@ -101,7 +96,6 @@ const AdminRequestList = () => {
 
   const { socket } = useSocket();
 
-  // Listen for Customer -> Admin realtime request events
   useEffect(() => {
     if (!socket) return;
 
@@ -131,7 +125,6 @@ const AdminRequestList = () => {
     };
   }, [socket, queryClient, selectedRequest?.id]);
 
-  // Handle Deep-Link query parameter (e.g. ?requestId=UUID)
   useEffect(() => {
     const targetRequestId = searchParams.get('requestId');
     if (targetRequestId && (!selectedRequest || selectedRequest.id !== targetRequestId)) {
@@ -168,7 +161,6 @@ const AdminRequestList = () => {
     fetchAdminRequests(1, search, statusFilter);
   };
 
-  // Status Action Handlers
   const handleConfirmRequest = async (requestId) => {
     try {
       setIsActionLoading(true);
@@ -313,7 +305,6 @@ const AdminRequestList = () => {
     <AdminLayout>
       <Breadcrumb />
 
-      {/* Header Banner */}
       <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-3xl mb-6 relative overflow-hidden border border-slate-800 shadow-sm">
         <div className="absolute -right-10 -top-10 w-72 h-72 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -329,7 +320,6 @@ const AdminRequestList = () => {
         </div>
       </div>
 
-      {/* Search & Filters Controls */}
       <Card className="mb-6 border-slate-200">
         <CardBody className="p-4 sm:p-5 space-y-4">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
@@ -347,7 +337,6 @@ const AdminRequestList = () => {
             </Button>
           </form>
 
-          {/* Status Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             {statusTabs.map((tab) => (
               <button
@@ -366,7 +355,6 @@ const AdminRequestList = () => {
         </CardBody>
       </Card>
 
-      {/* Request Table / List */}
       {isLoading ? (
         <div className="py-16">
           <Loader text="Loading customer service requests..." />
@@ -385,7 +373,7 @@ const AdminRequestList = () => {
         />
       ) : (
         <div className="space-y-4">
-          {/* Desktop Table View */}
+
           <div className="hidden lg:block bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -405,14 +393,13 @@ const AdminRequestList = () => {
 
                   return (
                     <tr key={req.id} className="hover:bg-slate-50/60 transition-colors">
-                      {/* Customer Info */}
+
                       <td className="py-4 px-4">
                         <div className="font-extrabold text-slate-900">{req.customer?.name || 'Customer'}</div>
                         <div className="text-[11px] text-slate-500">{req.customer?.email || req.customer?.mobileNumber}</div>
                         <div className="text-[10px] font-mono text-slate-400 mt-0.5">Ref: {req.id.slice(0, 8)}...</div>
                       </td>
 
-                      {/* Requested Item */}
                       <td className="py-4 px-4">
                         <div className="flex items-center gap-2">
                           <span
@@ -431,7 +418,6 @@ const AdminRequestList = () => {
                         </div>
                       </td>
 
-                      {/* Qty & Price */}
                       <td className="py-4 px-4">
                         <div className="font-bold text-slate-900">Qty: {req.quantity}</div>
                         <div className="text-xs font-extrabold text-blue-700">
@@ -439,15 +425,12 @@ const AdminRequestList = () => {
                         </div>
                       </td>
 
-                      {/* Status */}
                       <td className="py-4 px-4">
                         <RequestStatusBadge status={req.status} />
                       </td>
 
-                      {/* Date */}
                       <td className="py-4 px-4 text-slate-500 whitespace-nowrap">{formatDate(req.createdAt)}</td>
 
-                      {/* Actions */}
                       <td className="py-4 px-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           {req.status === 'PENDING' && (
@@ -500,7 +483,6 @@ const AdminRequestList = () => {
             </table>
           </div>
 
-          {/* Mobile Card List View */}
           <div className="lg:hidden grid grid-cols-1 gap-4">
             {requests.map((req) => {
               const isMobileReq = Boolean(req.mobileId);
@@ -554,7 +536,6 @@ const AdminRequestList = () => {
             })}
           </div>
 
-          {/* Pagination */}
           {pagination.totalPages > 1 && (
             <div className="pt-4">
               <Pagination
@@ -567,7 +548,6 @@ const AdminRequestList = () => {
         </div>
       )}
 
-      {/* ADMIN REQUEST DETAILS MODAL */}
       {selectedRequest && (
         <Modal
           isOpen={isDetailsModalOpen}
@@ -576,7 +556,7 @@ const AdminRequestList = () => {
           size="lg"
         >
           <div className="space-y-5">
-            {/* Header / ID */}
+
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
               <div>
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
@@ -588,7 +568,6 @@ const AdminRequestList = () => {
               <RequestStatusBadge status={selectedRequest.status} />
             </div>
 
-            {/* Lifecycle Timeline */}
             <RequestTimeline status={selectedRequest.status} />
 
             {actionError && (
@@ -605,7 +584,6 @@ const AdminRequestList = () => {
               </div>
             )}
 
-            {/* Customer Cancellation Request Review Banner */}
             {selectedRequest.status === 'PROCESSING' && selectedRequest.cancellationRequested && (
               <div className="p-4 bg-amber-50 border border-amber-300 rounded-2xl space-y-3">
                 <div className="flex items-center justify-between">
@@ -626,7 +604,6 @@ const AdminRequestList = () => {
                   </p>
                 )}
 
-                {/* Inline Rejection Reason Input */}
                 {showRejectReasonInput && (
                   <div className="p-3 bg-white rounded-xl border border-amber-200 space-y-2">
                     <label className="block text-xs font-bold text-slate-800">
@@ -700,7 +677,6 @@ const AdminRequestList = () => {
               </div>
             )}
 
-            {/* Customer Information */}
             <div className="p-4 bg-slate-50/70 rounded-2xl border border-slate-200 space-y-2">
               <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                 <User className="w-3.5 h-3.5 text-blue-600" /> Customer Information
@@ -721,7 +697,6 @@ const AdminRequestList = () => {
               </div>
             </div>
 
-            {/* Requested Item Spec */}
             <div className="p-4 bg-white rounded-2xl border border-slate-200 space-y-3">
               <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Requested Item Specs</h4>
               <div className="flex items-center gap-3">
@@ -763,7 +738,6 @@ const AdminRequestList = () => {
               </div>
             </div>
 
-            {/* Notes & Processing Info */}
             {selectedRequest.notes && (
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
                 <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">Customer Notes</h4>
@@ -780,7 +754,6 @@ const AdminRequestList = () => {
               </div>
             )}
 
-            {/* Cancel Reason Drawer inside Modal */}
             {showCancelReasonInput && (
               <div className="p-4 bg-red-50 border border-red-200 rounded-2xl space-y-3 animate-fade-in">
                 <h4 className="text-xs font-bold text-red-900">Provide Cancellation Reason (Optional)</h4>
@@ -813,7 +786,6 @@ const AdminRequestList = () => {
               </div>
             )}
 
-            {/* Admin Lifecycle Action Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
               <div className="flex flex-wrap items-center gap-2">
                 {selectedRequest.status === 'PENDING' && (

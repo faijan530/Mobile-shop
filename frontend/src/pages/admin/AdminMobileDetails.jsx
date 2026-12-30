@@ -41,7 +41,6 @@ const AdminMobileDetails = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Modals
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
@@ -119,7 +118,7 @@ const AdminMobileDetails = () => {
   return (
     <AdminLayout>
       <div className="space-y-6">
-        {/* Header Action Bar */}
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
           <div>
             <Link to="/admin/mobiles" className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-blue-600 mb-1">
@@ -131,7 +130,6 @@ const AdminMobileDetails = () => {
             </div>
           </div>
 
-          {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2">
             <Button
               variant="outline"
@@ -169,7 +167,6 @@ const AdminMobileDetails = () => {
           </div>
         </div>
 
-        {/* Overview Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs">
           <div className="lg:col-span-5">
             <MobileImageGallery images={mobile.images} mobileName={mobile.name} />
@@ -208,7 +205,6 @@ const AdminMobileDetails = () => {
           </div>
         </div>
 
-        {/* Specifications Table */}
         <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
           <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
             Hardware Specifications Summary
@@ -230,7 +226,6 @@ const AdminMobileDetails = () => {
         </div>
       </div>
 
-      {/* Admin Action Modals */}
       <MobileFormModal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
